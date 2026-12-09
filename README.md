@@ -1,6 +1,6 @@
-# BFC Workshop Booking (prototype)
+# BFC Boxing Workshop Booking (prototype)
 
-A booking page for **Brutal Fight Club** boxing workshops. Visitors pick a workshop, choose a date and time slot, enter their details, pay, and get a confirmation with an e-ticket and a WhatsApp message.
+A booking page for the **Brutal Fight Club Boxing Basics Workshop** (₹299 per person). Visitors read what the workshop covers, pick a date and time slot, enter their details, pay, and get a confirmation with an e-ticket and a WhatsApp message.
 
 This is a **front-end prototype**: payments and WhatsApp sending are simulated. Everything is in a single `index.html`, with no build step and no dependencies.
 
@@ -12,27 +12,23 @@ Open `index.html` in a browser. To serve it locally instead:
 python3 -m http.server 8000
 ```
 
-To host it for free: in GitHub, go to **Settings → Pages**, choose **Deploy from branch** and select `main` / root. The booking link will be `https://<user>.github.io/bfc/`.
+Then open http://localhost:8000.
 
-Deep link to a specific workshop (skips step 1):
-
-```
-index.html?workshop=fundamentals
-```
+To host it for free: in GitHub, go to **Settings → Pages**, choose **Deploy from a branch** and select `main` / root. The booking link will be `https://rakshith1890.github.io/bfc/`.
 
 ## Booking flow
 
-1. **Workshop**: cards with price, duration, level and capacity.
-2. **Slot**: a 3-week date strip with availability dots, time slots with live seats-left counts, and a ticket quantity picker (max 4).
+1. **Workshop**: overview of the Boxing Basics Workshop: what you'll learn, the 2-hour agenda, what's included and what to bring.
+2. **Date & time**: a 3-week date strip with availability dots, time slots with seats-left counts, and a ticket quantity picker (max 4).
 3. **Details**: name, WhatsApp number (+91, validated), email, experience level, injury notes, WhatsApp opt-in and waiver.
-4. **Payment**: UPI, card or netbanking. Coupon codes are applied in the summary (`FIRSTPUNCH` = 10% off, `BFCSQUAD` = 15% off).
+4. **Payment**: UPI, card or netbanking. Coupon codes are applied in the summary (sample codes in CONFIG: `FIRSTPUNCH`, `BFCSQUAD`).
 5. **Confirmation**: booking ID, e-ticket with a code to scan, a WhatsApp message preview, "Save ticket to my WhatsApp" (`wa.me`), an "Add to calendar" `.ics` download, and directions.
 
 ## Editing content
 
 All workshop data is in the `CONFIG` object at the top of the `<script>` in `index.html`:
-workshops, prices, capacity, weekly schedule (weekday → start times), venue, support WhatsApp number, coupons and booking window.
-**The current values are placeholders.** Replace them with BFC's real details.
+price, capacity, weekly schedule (weekday → start times), what you'll learn, agenda, included items, what to bring, venue, support WhatsApp number, coupons and booking window.
+**Some values are placeholders** (venue address, support number, timings). Replace them with BFC's real details.
 
 ## What's simulated, and what to integrate next
 
