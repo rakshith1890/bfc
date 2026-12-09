@@ -1,0 +1,1141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Book a Boxing Workshop — Brutal Fight Club</title>
+<meta name="description" content="Book your slot for a Brutal Fight Club boxing workshop. Pick a session, pay online and get your confirmation on WhatsApp." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0b0b0c;
+    --bg-2: #121214;
+    --card: #17171a;
+    --card-2: #1e1e22;
+    --line: #2a2a30;
+    --text: #f4f4f5;
+    --muted: #a1a1aa;
+    --dim: #71717a;
+    --red: #e11d2a;
+    --red-2: #ff3b47;
+    --red-glow: rgba(225, 29, 42, .35);
+    --gold: #f5b301;
+    --green: #22c55e;
+    --wa: #25d366;
+    --radius: 16px;
+    --display: "Anton", "Impact", "Arial Narrow", sans-serif;
+    --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--body); font-size: 15px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input, select, textarea { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--red-2); outline-offset: 2px; }
+  .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+
+  /* ---------- Header ---------- */
+  header.top {
+    position: sticky; top: 0; z-index: 40;
+    background: rgba(11, 11, 12, .82); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 10px; background: var(--red);
+    display: grid; place-items: center; font-family: var(--display); font-size: 17px; letter-spacing: .5px;
+    box-shadow: 0 6px 20px var(--red-glow); transform: skew(-6deg);
+  }
+  .logo span { transform: skew(6deg); }
+  .brand-name { font-family: var(--display); font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+  .brand-name small { display: block; font-family: var(--body); font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: 600; margin-top: -2px; }
+  .top-links { display: flex; gap: 8px; align-items: center; }
+  .chip-link {
+    font-size: 13px; color: var(--muted); text-decoration: none; padding: 8px 14px;
+    border: 1px solid var(--line); border-radius: 999px; transition: .2s;
+  }
+  .chip-link:hover { color: var(--text); border-color: #444; }
+
+  /* ---------- Hero ---------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--line); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    background:
+      radial-gradient(800px 380px at 85% -10%, rgba(225,29,42,.35), transparent 60%),
+      radial-gradient(600px 300px at -10% 120%, rgba(225,29,42,.18), transparent 60%),
+      repeating-linear-gradient(135deg, rgba(255,255,255,.025) 0 2px, transparent 2px 14px);
+  }
+  .hero .wrap { position: relative; padding: 56px 0 48px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; align-items: end; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase; color: var(--red-2);
+  }
+  .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-2); box-shadow: 0 0 0 4px rgba(255,59,71,.2); animation: pulse 2s infinite; }
+  @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,59,71,0); } }
+  h1 {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(42px, 6.4vw, 84px); line-height: .95; margin: 14px 0 16px; letter-spacing: .5px;
+  }
+  h1 em { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
+  .hero p.lead { color: var(--muted); font-size: 17px; max-width: 520px; margin: 0; }
+  .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .stat { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
+  .stat b { font-family: var(--display); font-weight: 400; font-size: 30px; display: block; line-height: 1; }
+  .stat span { font-size: 12px; color: var(--muted); }
+
+  /* ---------- Layout ---------- */
+  main .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; padding: 32px 0 80px; align-items: start; }
+
+  /* ---------- Stepper ---------- */
+  .stepper { display: flex; gap: 6px; margin-bottom: 22px; counter-reset: step; }
+  .stepper li {
+    list-style: none; flex: 1; display: flex; flex-direction: column; gap: 8px;
+    font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: 1px;
+  }
+  .stepper li::before { content: ""; height: 4px; border-radius: 4px; background: var(--line); transition: background .3s; }
+  .stepper li.done::before { background: var(--red); }
+  .stepper li.active::before { background: linear-gradient(90deg, var(--red) 50%, var(--line) 50%); background-size: 200% 100%; animation: fill .6s forwards; }
+  @keyframes fill { to { background-position: -100% 0; } }
+  .stepper li.active, .stepper li.done { color: var(--text); }
+  .stepper li span.n { color: var(--red-2); margin-right: 4px; }
+
+  .panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .panel h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 30px; letter-spacing: .5px; margin: 0 0 4px; }
+  .panel .sub { color: var(--muted); margin: 0 0 22px; }
+  .step { animation: rise .35s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
+
+  /* ---------- Workshops ---------- */
+  .workshops { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .ws {
+    position: relative; text-align: left; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 0; overflow: hidden; transition: .2s; display: flex; flex-direction: column;
+  }
+  .ws:hover { border-color: #3a3a42; transform: translateY(-2px); }
+  .ws.selected { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-glow); }
+  .ws-art {
+    height: 96px; position: relative; display: flex; align-items: flex-end; padding: 12px 16px;
+    background: var(--art, linear-gradient(135deg, #3b0a0e, #111));
+  }
+  .ws-art .tag {
+    position: absolute; top: 12px; left: 12px; font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    background: rgba(0,0,0,.55); border: 1px solid rgba(255,255,255,.15); padding: 4px 8px; border-radius: 999px;
+  }
+  .ws-art .glyph { position: absolute; right: 12px; bottom: -6px; font-size: 64px; opacity: .9; filter: drop-shadow(0 6px 12px rgba(0,0,0,.5)); }
+  .ws-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .ws-title { font-family: var(--display); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: .4px; line-height: 1.05; }
+  .ws-desc { font-size: 13px; color: var(--muted); }
+  .ws-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .pill { font-size: 12px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
+  .ws-price { display: flex; align-items: baseline; justify-content: space-between; border-top: 1px dashed var(--line); padding-top: 10px; margin-top: 6px; }
+  .ws-price b { font-size: 20px; }
+  .ws-price s { color: var(--dim); font-size: 13px; margin-left: 6px; }
+  .ws-price small { color: var(--muted); font-size: 12px; }
+  .check {
+    position: absolute; top: 10px; right: 10px; width: 26px; height: 26px; border-radius: 50%;
+    background: rgba(0,0,0,.5); border: 2px solid rgba(255,255,255,.4); display: grid; place-items: center; transition: .2s;
+  }
+  .ws.selected .check { background: var(--red); border-color: var(--red); }
+  .check svg { width: 14px; height: 14px; opacity: 0; }
+  .ws.selected .check svg { opacity: 1; }
+
+  /* ---------- Dates & slots ---------- */
+  .label-row { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
+  .label-row h3 { margin: 0; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+  .scroll-btns { display: flex; gap: 6px; }
+  .icon-btn { width: 34px; height: 34px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; }
+  .icon-btn:hover { border-color: #444; }
+  .dates { display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; }
+  .dates::-webkit-scrollbar { display: none; }
+  .date {
+    flex: 0 0 74px; scroll-snap-align: start; background: var(--card); border: 1.5px solid var(--line);
+    border-radius: 14px; padding: 10px 6px; text-align: center; transition: .2s; position: relative;
+  }
+  .date .dow { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
+  .date .day { font-family: var(--display); font-size: 28px; line-height: 1.1; }
+  .date .mon { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
+  .date .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin: 6px auto 0; }
+  .date .dot.low { background: var(--gold); }
+  .date .dot.none { background: var(--dim); }
+  .date:disabled { opacity: .35; cursor: not-allowed; }
+  .date:not(:disabled):hover { border-color: #444; }
+  .date.selected { background: var(--red); border-color: var(--red); }
+  .date.selected .dow, .date.selected .mon { color: rgba(255,255,255,.85); }
+  .date.selected .dot { background: #fff; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--dim); margin: 8px 0 22px; }
+  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+
+  .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
+  .slot {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; text-align: left; transition: .2s;
+  }
+  .slot:not(:disabled):hover { border-color: #444; }
+  .slot.selected { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-glow); }
+  .slot:disabled { opacity: .45; cursor: not-allowed; }
+  .slot .t { font-weight: 700; font-size: 16px; }
+  .slot .c { font-size: 12px; color: var(--muted); }
+  .slot .bar { height: 4px; background: var(--line); border-radius: 4px; margin-top: 8px; overflow: hidden; }
+  .slot .bar i { display: block; height: 100%; background: var(--green); border-radius: 4px; }
+  .slot .bar i.low { background: var(--gold); }
+  .slot .bar i.full { background: var(--dim); }
+  .slot .left { font-size: 12px; margin-top: 6px; font-weight: 600; color: var(--green); }
+  .slot .left.low { color: var(--gold); }
+  .slot .left.full { color: var(--dim); }
+  .empty { padding: 22px; text-align: center; color: var(--muted); border: 1px dashed var(--line); border-radius: 12px; }
+
+  .qty-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 24px; padding: 16px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
+  .qty-row b { display: block; }
+  .qty-row small { color: var(--muted); }
+  .qty { display: flex; align-items: center; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 12px; padding: 4px; }
+  .qty button { width: 36px; height: 36px; border-radius: 9px; border: 0; background: var(--card-2); font-size: 18px; font-weight: 700; }
+  .qty button:disabled { opacity: .3; cursor: not-allowed; }
+  .qty output { min-width: 36px; text-align: center; font-weight: 700; font-size: 17px; }
+
+  /* ---------- Form ---------- */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+  .field label { font-size: 13px; font-weight: 600; }
+  .field label .opt { color: var(--dim); font-weight: 500; }
+  .input {
+    background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 14px; outline: none; transition: .2s; width: 100%;
+  }
+  .input:focus { border-color: var(--red); box-shadow: 0 0 0 4px var(--red-glow); }
+  .input.invalid { border-color: var(--red-2); }
+  .err { font-size: 12px; color: var(--red-2); min-height: 0; }
+  .phone { display: flex; }
+  .phone .cc { border-radius: 12px 0 0 12px; border-right: 0; width: 76px; text-align: center; color: var(--muted); flex: none; }
+  .phone .input:last-child { border-radius: 0 12px 12px 0; }
+  .hint { font-size: 12px; color: var(--dim); display: flex; align-items: center; gap: 6px; }
+  .seg { display: flex; gap: 8px; flex-wrap: wrap; }
+  .seg input { position: absolute; opacity: 0; pointer-events: none; }
+  .seg label { padding: 9px 14px; border-radius: 10px; background: var(--card); border: 1.5px solid var(--line); font-size: 13px; font-weight: 600; cursor: pointer; transition: .2s; }
+  .seg input:checked + label { border-color: var(--red); background: rgba(225,29,42,.12); }
+  .seg input:focus-visible + label { outline: 2px solid var(--red-2); outline-offset: 2px; }
+  .consent { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--muted); padding: 12px 14px; background: rgba(37,211,102,.06); border: 1px solid rgba(37,211,102,.25); border-radius: 12px; }
+  .consent input { accent-color: var(--wa); width: 18px; height: 18px; margin-top: 1px; flex: none; }
+  .waiver { margin-top: 10px; background: transparent; border-color: var(--line); }
+  .waiver input { accent-color: var(--red); }
+
+  /* ---------- Payment ---------- */
+  .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
+  .pay-tab { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
+  .pay-tab.selected { border-color: var(--red); background: rgba(225,29,42,.1); }
+  .pay-tab .ico { width: 30px; height: 30px; border-radius: 8px; background: var(--card-2); display: grid; place-items: center; font-size: 15px; }
+  .upi-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+  .upi-app { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .upi-app.selected { border-color: var(--red); }
+  .upi-app .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; }
+  .or { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 12px; margin: 4px 0 14px; text-transform: uppercase; letter-spacing: 1px; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .demo-note { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #fcd34d; background: rgba(245,179,1,.08); border: 1px solid rgba(245,179,1,.3); padding: 12px 14px; border-radius: 12px; margin-top: 6px; }
+  .secure { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--dim); margin-top: 12px; }
+
+  /* ---------- Buttons ---------- */
+  .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
+  .btn {
+    border: 0; border-radius: 12px; padding: 14px 22px; font-weight: 700; font-size: 15px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px; transition: .2s; text-decoration: none;
+  }
+  .btn-primary { background: var(--red); color: #fff; box-shadow: 0 8px 24px var(--red-glow); }
+  .btn-primary:hover:not(:disabled) { background: var(--red-2); transform: translateY(-1px); }
+  .btn-primary:disabled { background: #3a1a1d; color: #a07a7d; box-shadow: none; cursor: not-allowed; }
+  .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+  .btn-ghost:hover { color: var(--text); border-color: #444; }
+  .btn-wa { background: var(--wa); color: #062d14; }
+  .btn-wa:hover { filter: brightness(1.08); }
+  .btn-block { width: 100%; }
+
+  /* ---------- Summary ---------- */
+  aside.summary { position: sticky; top: 84px; }
+  .sum-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .sum-head { padding: 18px 20px; background: linear-gradient(135deg, rgba(225,29,42,.22), transparent); border-bottom: 1px solid var(--line); }
+  .sum-head h3 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 20px; letter-spacing: .5px; }
+  .sum-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
+  .sum-row { display: flex; gap: 12px; align-items: flex-start; }
+  .sum-row .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; flex: none; font-size: 15px; }
+  .sum-row .k { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .sum-row .v { font-weight: 600; font-size: 14px; }
+  .sum-row .v.placeholder { color: var(--dim); font-weight: 500; }
+  .coupon { display: flex; gap: 8px; }
+  .coupon .input { padding: 10px 12px; font-size: 13px; text-transform: uppercase; }
+  .coupon .btn { padding: 10px 14px; font-size: 13px; }
+  .coupon-msg { font-size: 12px; margin-top: -6px; }
+  .coupon-msg.ok { color: var(--green); }
+  .coupon-msg.bad { color: var(--red-2); }
+  .totals { border-top: 1px dashed var(--line); padding-top: 14px; display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--muted); }
+  .totals div { display: flex; justify-content: space-between; }
+  .totals .grand { color: var(--text); font-size: 18px; font-weight: 800; margin-top: 4px; }
+  .totals .disc { color: var(--green); }
+  .sum-foot { padding: 14px 20px; border-top: 1px solid var(--line); font-size: 12px; color: var(--dim); display: flex; flex-direction: column; gap: 6px; }
+  .sum-foot div { display: flex; gap: 8px; }
+  .help { margin-top: 14px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); display: flex; gap: 12px; align-items: center; font-size: 13px; color: var(--muted); }
+  .help a { color: var(--wa); font-weight: 600; text-decoration: none; }
+
+  /* Mobile total bar */
+  .mbar { display: none; }
+
+  /* ---------- Processing overlay ---------- */
+  .overlay { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.75); backdrop-filter: blur(6px); display: none; place-items: center; }
+  .overlay.show { display: grid; }
+  .proc { background: var(--bg-2); border: 1px solid var(--line); border-radius: 20px; padding: 34px 40px; text-align: center; width: min(360px, 90vw); }
+  .spinner { width: 56px; height: 56px; border-radius: 50%; border: 4px solid var(--line); border-top-color: var(--red); margin: 0 auto 18px; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .proc b { display: block; font-size: 17px; }
+  .proc span { color: var(--muted); font-size: 13px; }
+
+  /* ---------- Confirmation ---------- */
+  .confirm { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+  .success-head { text-align: left; margin-bottom: 20px; grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; }
+  .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: grid; place-items: center; flex: none; box-shadow: 0 0 0 8px rgba(34,197,94,.15); animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(0); } }
+  .tick svg { width: 32px; height: 32px; }
+  .success-head h2 { margin: 0; }
+  .success-head p { margin: 2px 0 0; color: var(--muted); }
+
+  .ticket { background: #f6f3ee; color: #111; border-radius: 18px; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
+  .ticket-top { background: var(--red); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
+  .ticket-top .tn { font-family: var(--display); font-size: 22px; letter-spacing: 1px; text-transform: uppercase; }
+  .ticket-top .tid { font-size: 12px; font-weight: 700; background: rgba(0,0,0,.2); padding: 5px 10px; border-radius: 999px; letter-spacing: 1px; }
+  .ticket-mid { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+  .ticket-mid .full { grid-column: 1 / -1; }
+  .ticket-mid .k { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #777; font-weight: 700; }
+  .ticket-mid .v { font-weight: 700; font-size: 15px; }
+  .ticket-mid .v.big { font-family: var(--display); font-weight: 400; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
+  .perf { position: relative; height: 0; border-top: 2px dashed #cfc8bd; margin: 0 22px; }
+  .perf::before, .perf::after { content: ""; position: absolute; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2); }
+  .perf::before { left: -36px; } .perf::after { right: -36px; }
+  .ticket-bot { padding: 18px 22px 22px; display: flex; gap: 18px; align-items: center; }
+  .ticket-bot canvas { width: 108px; height: 108px; image-rendering: pixelated; background: #fff; border-radius: 8px; padding: 6px; flex: none; }
+  .ticket-bot p { margin: 0; font-size: 13px; color: #444; }
+  .ticket-bot p b { color: #111; }
+
+  .phone-mock { background: #0b141a; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+  .wa-head { background: #1f2c34; padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
+  .wa-head .av { width: 36px; height: 36px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-family: var(--display); font-size: 13px; }
+  .wa-head b { font-size: 14px; display: flex; align-items: center; gap: 4px; }
+  .wa-head small { font-size: 11px; color: #8696a0; display: block; }
+  .wa-body { padding: 16px 12px 18px; min-height: 260px; background-color: #0b141a; background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: 14px 14px; }
+  .wa-day { text-align: center; margin-bottom: 10px; }
+  .wa-day span { font-size: 11px; background: #182229; color: #8696a0; padding: 4px 10px; border-radius: 8px; }
+  .bubble { background: #005c4b; color: #e9edef; border-radius: 10px 0 10px 10px; padding: 9px 10px 6px; font-size: 13px; line-height: 1.45; margin-left: 24px; white-space: pre-wrap; position: relative; animation: rise .5s .3s both; }
+  .bubble .time { display: block; text-align: right; font-size: 10px; color: rgba(233,237,239,.6); margin-top: 2px; }
+  .bubble .time .ticks { color: #53bdeb; }
+  .wa-cap { font-size: 12px; color: var(--muted); margin: 10px 2px 0; display: flex; gap: 6px; align-items: center; }
+  .confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; grid-column: 1 / -1; }
+
+  /* ---------- Footer ---------- */
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--dim); font-size: 13px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); background: #fff; color: #111; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 200; transition: transform .3s; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .toast.show { transform: translate(-50%, 0); }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 980px) {
+    main .wrap { grid-template-columns: minmax(0, 1fr); }
+    aside.summary { position: static; }
+    .hero .wrap { grid-template-columns: 1fr; gap: 24px; padding: 36px 0 32px; }
+    .confirm { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 640px) {
+    body { font-size: 14px; }
+    .panel { padding: 18px; }
+    .workshops { grid-template-columns: 1fr; }
+    .grid-2 { grid-template-columns: 1fr; gap: 0; }
+    .pay-tabs { grid-template-columns: 1fr; }
+    .stepper li { font-size: 10px; letter-spacing: .5px; }
+    .stepper li .lbl { display: none; }
+    .stepper li.active .lbl { display: inline; }
+    .top-links .chip-link.hide-sm { display: none; }
+    .hero-stats .stat b { font-size: 24px; }
+    .ticket-mid { grid-template-columns: 1fr 1fr; }
+    main .wrap { padding-bottom: 110px; }
+    .mbar {
+      display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+      background: rgba(18,18,20,.96); backdrop-filter: blur(10px); border-top: 1px solid var(--line); align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .mbar .t small { display: block; color: var(--muted); font-size: 11px; }
+    .mbar .t b { font-size: 18px; }
+    .mbar .btn { padding: 12px 18px; }
+    .actions .btn-primary { display: none; }
+    .actions.keep .btn-primary { display: inline-flex; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Brutal Fight Club home">
+      <div class="logo"><span>BFC</span></div>
+      <div class="brand-name">Brutal Fight Club<small>WORKSHOP BOOKINGS</small></div>
+    </a>
+    <nav class="top-links">
+      <a class="chip-link hide-sm" id="mainSiteLink" href="https://www.brutalfightclub.com/" target="_blank" rel="noopener">Main website ↗</a>
+      <a class="chip-link" id="helpTop" href="#" target="_blank" rel="noopener">Need help?</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Bookings open · Limited spots</span>
+      <h1>Step into<br />the ring. <em>Book your<br />workshop.</em></h1>
+      <p class="lead">Pick a workshop, choose your slot, pay securely and get your confirmation straight on WhatsApp. Takes under 2 minutes.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>16</b><span>Max per batch</span></div>
+      <div class="stat"><b>All</b><span>Levels welcome</span></div>
+      <div class="stat"><b>🥊</b><span>Gloves provided</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <div class="wrap">
+    <section>
+      <ol class="stepper" id="stepper" aria-label="Booking progress"></ol>
+      <div class="panel" id="panel" aria-live="polite"></div>
+    </section>
+
+    <aside class="summary" id="summary"></aside>
+  </div>
+</main>
+
+<div class="mbar" id="mbar">
+  <div class="t"><small id="mbarLabel">Total</small><b id="mbarTotal">₹0</b></div>
+  <button class="btn btn-primary" id="mbarBtn">Continue →</button>
+</div>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Processing payment">
+  <div class="proc">
+    <div class="spinner"></div>
+    <b id="procTitle">Processing payment…</b>
+    <span id="procSub">Please don't close this window</span>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="yr"></span> Brutal Fight Club. All rights reserved.</span>
+    <span>Booking prototype · payments &amp; WhatsApp are simulated</span>
+  </div>
+</footer>
+
+<script>
+/* =====================================================================
+   CONFIG — edit everything about the workshops here.
+   (Placeholder content: replace with real BFC details.)
+   ===================================================================== */
+const CONFIG = {
+  clubName: "Brutal Fight Club",
+  currency: "₹",
+  locale: "en-IN",
+  whatsappSupport: "919999999999",          // BFC support WhatsApp number (country code, no +)
+  venue: {
+    name: "BFC Main Gym",
+    address: "Update venue address in CONFIG",
+    mapsUrl: "https://maps.google.com/?q=Brutal+Fight+Club",
+  },
+  bookingWindowDays: 21,                    // how far ahead people can book
+  maxTicketsPerBooking: 4,
+  coupons: {                                // code: percent off
+    FIRSTPUNCH: 10,
+    BFCSQUAD: 15,
+  },
+  workshops: [
+    {
+      id: "fundamentals",
+      title: "Boxing Fundamentals",
+      tag: "Beginner",
+      glyph: "🥊",
+      art: "linear-gradient(135deg, #7f1d1d 0%, #1a0a0b 70%)",
+      desc: "Stance, footwork, the jab-cross and defence basics. Zero experience needed.",
+      duration: "2 hrs",
+      level: "Beginner",
+      price: 1499,
+      mrp: 1999,
+      capacity: 16,
+      // weekday (0=Sun … 6=Sat) → start times (24h)
+      schedule: { 6: ["07:00", "17:00"], 0: ["07:00", "17:00"] },
+    },
+    {
+      id: "conditioning",
+      title: "Fight Conditioning",
+      tag: "All levels",
+      glyph: "🔥",
+      art: "linear-gradient(135deg, #9a3412 0%, #1a0d07 70%)",
+      desc: "High-intensity rounds of bag work, skipping and core built like a fighter's camp.",
+      duration: "90 min",
+      level: "All levels",
+      price: 999,
+      mrp: 1299,
+      capacity: 20,
+      schedule: { 2: ["06:30", "19:00"], 4: ["06:30", "19:00"], 6: ["09:00"] },
+    },
+    {
+      id: "sparring",
+      title: "Technique & Sparring Lab",
+      tag: "Intermediate",
+      glyph: "⚡",
+      art: "linear-gradient(135deg, #1e3a8a 0%, #0a0c1a 70%)",
+      desc: "Combinations, counters and controlled sparring with coach feedback on every round.",
+      duration: "2.5 hrs",
+      level: "Intermediate",
+      price: 2499,
+      mrp: 2999,
+      capacity: 12,
+      schedule: { 6: ["10:30"], 0: ["10:30"] },
+    },
+    {
+      id: "women",
+      title: "Women's Boxing & Self-Defence",
+      tag: "Women only",
+      glyph: "💪",
+      art: "linear-gradient(135deg, #831843 0%, #1a0a12 70%)",
+      desc: "Confidence-first boxing and practical self-defence in a women-only batch.",
+      duration: "2 hrs",
+      level: "All levels",
+      price: 1299,
+      mrp: 1599,
+      capacity: 16,
+      schedule: { 0: ["09:00"], 3: ["18:30"] },
+    },
+  ],
+};
+
+/* ===================================================================== */
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const money = n => CONFIG.currency + Math.round(n).toLocaleString(CONFIG.locale);
+const pad = n => String(n).padStart(2, "0");
+const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const fmtTime = t => { const [h, m] = t.split(":").map(Number); const ap = h >= 12 ? "PM" : "AM"; return `${(h % 12) || 12}:${pad(m)} ${ap}`; };
+const fmtDateLong = s => parseISO(s).toLocaleDateString(CONFIG.locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+const fmtDateShort = s => parseISO(s).toLocaleDateString(CONFIG.locale, { weekday: "short", day: "numeric", month: "short" });
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ws = () => CONFIG.workshops.find(w => w.id === state.workshopId);
+
+/* Deterministic pseudo-random so seat counts look realistic but stable */
+function hash(str) { let h = 2166136261; for (const c of str) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
+
+/* Seats: simulated base occupancy + bookings saved in this browser */
+const BOOKED_KEY = "bfc_booked_v1";
+const booked = JSON.parse(localStorage.getItem(BOOKED_KEY) || "{}");
+function seatsLeft(w, date, time) {
+  const key = `${w.id}|${date}|${time}`;
+  const base = hash(key) % (w.capacity + 3);          // some slots end up sold out
+  const taken = Math.min(w.capacity, base + (booked[key] || 0));
+  return w.capacity - taken;
+}
+function slotsFor(w, date) {
+  const d = parseISO(date);
+  const times = w.schedule[d.getDay()] || [];
+  const now = new Date();
+  return times.map(t => {
+    const [h, m] = t.split(":").map(Number);
+    const start = new Date(d); start.setHours(h, m, 0, 0);
+    const past = start - now < 2 * 3600 * 1000;      // close bookings 2h before start
+    return { time: t, left: past ? 0 : seatsLeft(w, date, t), capacity: w.capacity, closed: past };
+  });
+}
+function availableDates(w) {
+  const out = [];
+  const today = new Date(); today.setHours(0, 0, 0, 0);
+  for (let i = 0; i < CONFIG.bookingWindowDays; i++) {
+    const d = new Date(today); d.setDate(today.getDate() + i);
+    const iso = isoDate(d);
+    const slots = slotsFor(w, iso);
+    const left = slots.reduce((a, s) => a + s.left, 0);
+    out.push({ iso, d, hasSlots: slots.length > 0, left, cap: slots.length * w.capacity });
+  }
+  return out;
+}
+
+/* ---------- State ---------- */
+const STEPS = ["Workshop", "Slot", "Details", "Payment"];
+const state = {
+  step: 0,
+  workshopId: null, date: null, time: null, qty: 1,
+  name: "", phone: "", email: "", level: "Beginner", notes: "", waOptIn: true, waiver: false,
+  coupon: null, payMethod: "upi", upiApp: "gpay",
+  booking: null,
+};
+
+function pricing() {
+  const w = ws();
+  if (!w) return { sub: 0, disc: 0, total: 0, save: 0 };
+  const sub = w.price * state.qty;
+  const pct = state.coupon ? CONFIG.coupons[state.coupon] : 0;
+  const disc = Math.round(sub * pct / 100);
+  return { sub, disc, total: sub - disc, save: (w.mrp - w.price) * state.qty, pct };
+}
+
+function canContinue() {
+  switch (state.step) {
+    case 0: return !!state.workshopId;
+    case 1: return !!(state.date && state.time);
+    case 2: return validateDetails(false);
+    case 3: return true;
+    default: return false;
+  }
+}
+
+/* ---------- Render: stepper ---------- */
+function renderStepper() {
+  const el = $("#stepper");
+  if (state.step > 3) { el.innerHTML = STEPS.map((s, i) => `<li class="done"><div><span class="n">0${i + 1}</span><span class="lbl">${s}</span></div></li>`).join(""); return; }
+  el.innerHTML = STEPS.map((s, i) =>
+    `<li class="${i < state.step ? "done" : i === state.step ? "active" : ""}" ${i === state.step ? 'aria-current="step"' : ""}><div><span class="n">0${i + 1}</span><span class="lbl">${s}</span></div></li>`
+  ).join("");
+}
+
+/* ---------- Render: steps ---------- */
+const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
+
+function stepWorkshop() {
+  return `
+  <div class="step">
+    <h2>Choose your workshop</h2>
+    <p class="sub">All workshops are led by BFC coaches. Gloves &amp; wraps provided — just bring water and a towel.</p>
+    <div class="workshops" role="radiogroup" aria-label="Workshops">
+      ${CONFIG.workshops.map(w => `
+        <button type="button" class="ws ${state.workshopId === w.id ? "selected" : ""}" data-ws="${w.id}" role="radio" aria-checked="${state.workshopId === w.id}">
+          <div class="ws-art" style="--art:${w.art}">
+            <span class="tag">${esc(w.tag)}</span>
+            <span class="glyph" aria-hidden="true">${w.glyph}</span>
+          </div>
+          <span class="check">${checkSvg}</span>
+          <div class="ws-body">
+            <div class="ws-title">${esc(w.title)}</div>
+            <div class="ws-desc">${esc(w.desc)}</div>
+            <div class="ws-meta">
+              <span class="pill">⏱ ${esc(w.duration)}</span>
+              <span class="pill">📶 ${esc(w.level)}</span>
+              <span class="pill">👥 ${w.capacity} max</span>
+            </div>
+            <div class="ws-price"><span><b>${money(w.price)}</b><s>${money(w.mrp)}</s></span><small>per person</small></div>
+          </div>
+        </button>`).join("")}
+    </div>
+    ${actions(false)}
+  </div>`;
+}
+
+function stepSlot() {
+  const w = ws();
+  const dates = availableDates(w);
+  if (!state.date) {
+    const first = dates.find(d => d.left > 0);
+    if (first) state.date = first.iso;
+  }
+  const slots = state.date ? slotsFor(w, state.date) : [];
+  const maxQty = Math.min(CONFIG.maxTicketsPerBooking, (slots.find(s => s.time === state.time) || {}).left || CONFIG.maxTicketsPerBooking);
+  if (state.qty > maxQty) state.qty = Math.max(1, maxQty);
+  return `
+  <div class="step">
+    <h2>Pick a date &amp; time</h2>
+    <p class="sub">${esc(w.title)} · ${esc(w.duration)} · ${esc(CONFIG.venue.name)}</p>
+
+    <div class="label-row">
+      <h3>Date</h3>
+      <div class="scroll-btns">
+        <button class="icon-btn" type="button" data-scroll="-1" aria-label="Earlier dates">‹</button>
+        <button class="icon-btn" type="button" data-scroll="1" aria-label="Later dates">›</button>
+      </div>
+    </div>
+    <div class="dates" id="dates" role="radiogroup" aria-label="Dates">
+      ${dates.map(d => {
+        const dis = !d.hasSlots || d.left === 0;
+        const dot = !d.hasSlots ? "" : d.left === 0 ? "none" : d.left / d.cap < .3 ? "low" : "";
+        return `<button type="button" class="date ${state.date === d.iso ? "selected" : ""}" data-date="${d.iso}" ${dis ? "disabled" : ""} role="radio" aria-checked="${state.date === d.iso}" aria-label="${fmtDateLong(d.iso)}${dis ? (d.hasSlots ? ", sold out" : ", no sessions") : ""}">
+          <div class="dow">${d.d.toLocaleDateString(CONFIG.locale, { weekday: "short" })}</div>
+          <div class="day">${d.d.getDate()}</div>
+          <div class="mon">${d.d.toLocaleDateString(CONFIG.locale, { month: "short" })}</div>
+          ${d.hasSlots ? `<div class="dot ${dot}"></div>` : `<div class="dot" style="visibility:hidden"></div>`}
+        </button>`;
+      }).join("")}
+    </div>
+    <div class="legend"><span><i style="background:var(--green)"></i>Available</span><span><i style="background:var(--gold)"></i>Filling fast</span><span><i style="background:var(--dim)"></i>Sold out</span></div>
+
+    <div class="label-row"><h3>Time slot ${state.date ? "· " + fmtDateShort(state.date) : ""}</h3></div>
+    ${!state.date ? `<div class="empty">No sessions available in the next ${CONFIG.bookingWindowDays} days. Check back soon!</div>` :
+      slots.length === 0 ? `<div class="empty">No sessions on this day — pick another date.</div>` : `
+      <div class="slots" role="radiogroup" aria-label="Time slots">
+        ${slots.map(s => {
+          const pct = (s.capacity - s.left) / s.capacity * 100;
+          const cls = s.left === 0 ? "full" : s.left <= 4 ? "low" : "";
+          const label = s.closed ? "Booking closed" : s.left === 0 ? "Sold out" : s.left <= 4 ? `Only ${s.left} left!` : `${s.left} spots left`;
+          return `<button type="button" class="slot ${state.time === s.time ? "selected" : ""}" data-time="${s.time}" ${s.left === 0 ? "disabled" : ""} role="radio" aria-checked="${state.time === s.time}">
+            <div class="t">${fmtTime(s.time)}</div>
+            <div class="c">${esc(w.duration)} session</div>
+            <div class="bar"><i class="${cls}" style="width:${s.left === 0 ? 100 : Math.max(6, pct)}%"></i></div>
+            <div class="left ${cls}">${label}</div>
+          </button>`;
+        }).join("")}
+      </div>`}
+
+    <div class="qty-row">
+      <div><b>Number of tickets</b><small>Bringing friends? Up to ${CONFIG.maxTicketsPerBooking} per booking.</small></div>
+      <div class="qty">
+        <button type="button" data-qty="-1" aria-label="Fewer tickets" ${state.qty <= 1 ? "disabled" : ""}>−</button>
+        <output aria-live="polite">${state.qty}</output>
+        <button type="button" data-qty="1" aria-label="More tickets" ${state.qty >= maxQty ? "disabled" : ""}>+</button>
+      </div>
+    </div>
+    ${actions(true)}
+  </div>`;
+}
+
+function stepDetails() {
+  return `
+  <div class="step">
+    <h2>Your details</h2>
+    <p class="sub">We'll send your ticket and reminders to this WhatsApp number.</p>
+    <form id="detailsForm" novalidate>
+      <div class="grid-2">
+        <div class="field">
+          <label for="f-name">Full name</label>
+          <input class="input" id="f-name" name="name" autocomplete="name" placeholder="e.g. Arjun Sharma" value="${esc(state.name)}" />
+          <span class="err" id="e-name"></span>
+        </div>
+        <div class="field">
+          <label for="f-phone">WhatsApp number</label>
+          <div class="phone">
+            <input class="input cc" value="+91" aria-label="Country code" readonly tabindex="-1" />
+            <input class="input" id="f-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="98765 43210" value="${esc(state.phone)}" />
+          </div>
+          <span class="err" id="e-phone"></span>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">Email <span class="opt">(for the receipt)</span></label>
+        <input class="input" id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(state.email)}" />
+        <span class="err" id="e-email"></span>
+      </div>
+      <div class="field">
+        <label id="lvl-lbl">Boxing experience</label>
+        <div class="seg" role="radiogroup" aria-labelledby="lvl-lbl">
+          ${["Beginner", "Some training", "Amateur fighter", "Pro"].map((l, i) => `
+            <input type="radio" name="level" id="lvl${i}" value="${l}" ${state.level === l ? "checked" : ""} /><label for="lvl${i}">${l}</label>`).join("")}
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-notes">Injuries or anything the coach should know? <span class="opt">(optional)</span></label>
+        <textarea class="input" id="f-notes" name="notes" rows="2" placeholder="e.g. old wrist injury">${esc(state.notes)}</textarea>
+      </div>
+      <label class="consent">
+        <input type="checkbox" id="f-wa" ${state.waOptIn ? "checked" : ""} />
+        <span><b style="color:var(--text)">Send my confirmation on WhatsApp.</b> You'll get your e-ticket plus a reminder 24 hours before the workshop.</span>
+      </label>
+      <label class="consent waiver">
+        <input type="checkbox" id="f-waiver" ${state.waiver ? "checked" : ""} />
+        <span>I'm fit to take part in a physical workshop and agree to BFC's participation waiver and cancellation policy.</span>
+      </label>
+      <span class="err" id="e-waiver"></span>
+    </form>
+    ${actions(true)}
+  </div>`;
+}
+
+function stepPayment() {
+  const p = pricing();
+  const apps = [
+    { id: "gpay", name: "GPay", bg: "#1a73e8", t: "G" },
+    { id: "phonepe", name: "PhonePe", bg: "#5f259f", t: "Pe" },
+    { id: "paytm", name: "Paytm", bg: "#00baf2", t: "P" },
+    { id: "other", name: "Other UPI", bg: "#3f3f46", t: "⋯" },
+  ];
+  const methodBody = {
+    upi: `
+      <div class="upi-apps">${apps.map(a => `<button type="button" class="upi-app ${state.upiApp === a.id ? "selected" : ""}" data-upi="${a.id}"><span class="ic" style="background:${a.bg}">${a.t}</span>${a.name}</button>`).join("")}</div>
+      <div class="or">or pay with UPI ID</div>
+      <div class="field"><input class="input" id="upiId" placeholder="yourname@okaxis" aria-label="UPI ID" /></div>`,
+    card: `
+      <div class="field"><label for="cardNo">Card number</label><input class="input" id="cardNo" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="19" /></div>
+      <div class="grid-2">
+        <div class="field"><label for="cardExp">Expiry</label><input class="input" id="cardExp" inputmode="numeric" placeholder="MM / YY" maxlength="7" /></div>
+        <div class="field"><label for="cardCvv">CVV</label><input class="input" id="cardCvv" inputmode="numeric" placeholder="•••" maxlength="4" type="password" /></div>
+      </div>
+      <div class="field"><label for="cardName">Name on card</label><input class="input" id="cardName" placeholder="${esc(state.name || "Name")}" /></div>`,
+    nb: `
+      <div class="field"><label for="bank">Select your bank</label>
+        <select class="input" id="bank">${["HDFC Bank", "ICICI Bank", "State Bank of India", "Axis Bank", "Kotak Mahindra Bank", "Other banks"].map(b => `<option>${b}</option>`).join("")}</select>
+      </div>`,
+  };
+  return `
+  <div class="step">
+    <h2>Payment</h2>
+    <p class="sub">Review your booking and pay to confirm your spot.</p>
+    <div class="pay-tabs" role="tablist">
+      ${[["upi", "UPI", "📱"], ["card", "Card", "💳"], ["nb", "Netbanking", "🏦"]].map(([id, n, i]) =>
+        `<button type="button" role="tab" aria-selected="${state.payMethod === id}" class="pay-tab ${state.payMethod === id ? "selected" : ""}" data-pay="${id}"><span class="ico">${i}</span>${n}</button>`).join("")}
+    </div>
+    ${methodBody[state.payMethod]}
+    <div class="demo-note"><span>⚠️</span><span><b>Prototype mode:</b> no money is charged. A payment gateway (e.g. Razorpay) plugs in here later — clicking pay simulates a successful payment.</span></div>
+    <div class="actions keep">
+      <button type="button" class="btn btn-ghost" data-nav="back">← Back</button>
+      <button type="button" class="btn btn-primary" id="payBtn">🔒 Pay ${money(p.total)}</button>
+    </div>
+    <div class="secure">🔒 256-bit encrypted · UPI · Visa · Mastercard · RuPay</div>
+  </div>`;
+}
+
+function waMessage(b) {
+  return `🥊 *Booking Confirmed — ${CONFIG.clubName}*
+
+Hi ${b.name.split(" ")[0]}, you're in!
+
+*${b.workshop}*
+📅 ${fmtDateLong(b.date)}
+⏰ ${fmtTime(b.time)} (${b.duration})
+📍 ${CONFIG.venue.name}, ${CONFIG.venue.address}
+🎟 ${b.qty} ticket${b.qty > 1 ? "s" : ""} · Paid ${money(b.total)}
+🆔 Booking ID: ${b.id}
+
+Please arrive 15 mins early. Gloves & wraps provided — bring water and a towel.
+
+See you in the ring! 💪`;
+}
+
+function stepConfirm() {
+  const b = state.booking;
+  const now = new Date();
+  return `
+  <div class="step confirm">
+    <div class="success-head">
+      <div class="tick">${checkSvg}</div>
+      <div>
+        <h2>You're booked, ${esc(b.name.split(" ")[0])}!</h2>
+        <p>Payment of ${money(b.total)} received. ${b.waOptIn ? `Confirmation sent to WhatsApp <b style="color:var(--text)">+91 ${esc(b.phoneFmt)}</b>.` : "Your e-ticket is below."}</p>
+      </div>
+    </div>
+
+    <div>
+      <div class="ticket" id="ticket">
+        <div class="ticket-top"><span class="tn">BFC · E-Ticket</span><span class="tid">${b.id}</span></div>
+        <div class="ticket-mid">
+          <div class="full"><div class="k">Workshop</div><div class="v big">${esc(b.workshop)}</div></div>
+          <div><div class="k">Date</div><div class="v">${fmtDateShort(b.date)}</div></div>
+          <div><div class="k">Time</div><div class="v">${fmtTime(b.time)}</div></div>
+          <div><div class="k">Name</div><div class="v">${esc(b.name)}</div></div>
+          <div><div class="k">Tickets</div><div class="v">${b.qty} × Admit</div></div>
+          <div class="full"><div class="k">Venue</div><div class="v">${esc(CONFIG.venue.name)} — ${esc(CONFIG.venue.address)}</div></div>
+        </div>
+        <div class="perf"></div>
+        <div class="ticket-bot">
+          <canvas id="qr" width="29" height="29" aria-label="Ticket QR code"></canvas>
+          <p>Show this code at the front desk.<br /><b>Arrive 15 min early.</b><br />Paid ${money(b.total)} via ${b.method}</p>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="phone-mock" aria-label="WhatsApp message preview">
+        <div class="wa-head">
+          <div class="av">BFC</div>
+          <div><b>${CONFIG.clubName} <span style="color:#25d366">✔</span></b><small>Business account</small></div>
+        </div>
+        <div class="wa-body">
+          <div class="wa-day"><span>Today</span></div>
+          <div class="bubble">${esc(waMessage(b)).replace(/\*(.+?)\*/g, "<b>$1</b>")}<span class="time">${now.toLocaleTimeString(CONFIG.locale, { hour: "numeric", minute: "2-digit" })} <span class="ticks">✓✓</span></span></div>
+        </div>
+      </div>
+      <p class="wa-cap">📲 Preview of the automated WhatsApp message (sending will be connected via WhatsApp Business API).</p>
+    </div>
+
+    <div class="confirm-actions">
+      <a class="btn btn-wa" id="waSelf" target="_blank" rel="noopener">Save ticket to my WhatsApp</a>
+      <button type="button" class="btn btn-ghost" id="icsBtn">📅 Add to calendar</button>
+      <a class="btn btn-ghost" href="${CONFIG.venue.mapsUrl}" target="_blank" rel="noopener">📍 Directions</a>
+      <button type="button" class="btn btn-ghost" id="againBtn">Book another</button>
+    </div>
+  </div>`;
+}
+
+function actions(showBack) {
+  return `<div class="actions">
+    ${showBack ? `<button type="button" class="btn btn-ghost" data-nav="back">← Back</button>` : "<span></span>"}
+    <button type="button" class="btn btn-primary" data-nav="next" ${canContinue() ? "" : "disabled"}>Continue →</button>
+  </div>`;
+}
+
+/* ---------- Render: summary ---------- */
+function renderSummary() {
+  const el = $("#summary");
+  if (state.step > 3) { el.innerHTML = summaryHelp(); return; }
+  const w = ws();
+  const p = pricing();
+  const row = (ic, k, v) => `<div class="sum-row"><div class="ic">${ic}</div><div><div class="k">${k}</div><div class="v ${v ? "" : "placeholder"}">${v || "Not selected"}</div></div></div>`;
+  el.innerHTML = `
+    <div class="sum-card">
+      <div class="sum-head"><h3>Your booking</h3></div>
+      <div class="sum-body">
+        ${row("🥊", "Workshop", w && esc(w.title))}
+        ${row("📅", "Date", state.date && state.workshopId && state.step >= 1 ? fmtDateLong(state.date) : "")}
+        ${row("⏰", "Time", state.time ? `${fmtTime(state.time)} · ${esc(w.duration)}` : "")}
+        ${row("📍", "Venue", esc(CONFIG.venue.name))}
+        ${w ? `
+        <div class="coupon">
+          <input class="input" id="couponIn" placeholder="Coupon code" value="${state.coupon || ""}" aria-label="Coupon code" />
+          <button type="button" class="btn btn-ghost" id="couponBtn">${state.coupon ? "Remove" : "Apply"}</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg">${state.coupon ? `<span class="ok" style="color:var(--green)">✓ ${state.coupon} applied — ${CONFIG.coupons[state.coupon]}% off</span>` : `<span style="color:var(--dim)">Try <b>FIRSTPUNCH</b> for 10% off</span>`}</div>
+        <div class="totals">
+          <div><span>${money(w.price)} × ${state.qty} ticket${state.qty > 1 ? "s" : ""}</span><span>${money(p.sub)}</span></div>
+          ${p.disc ? `<div class="disc"><span>Coupon (${p.pct}%)</span><span>−${money(p.disc)}</span></div>` : ""}
+          <div><span>Booking fee</span><span>${money(0)}</span></div>
+          <div class="grand"><span>Total</span><span>${money(p.total)}</span></div>
+          <div class="disc" style="font-size:12px"><span>You save ${money(p.save + p.disc)} vs walk-in price</span><span></span></div>
+        </div>` : ""}
+      </div>
+      <div class="sum-foot">
+        <div>✓ Free reschedule up to 24 hrs before</div>
+        <div>✓ Instant confirmation on WhatsApp</div>
+      </div>
+    </div>
+    ${summaryHelp()}`;
+  const ci = $("#couponIn"), cb = $("#couponBtn");
+  if (cb) cb.onclick = () => {
+    if (state.coupon) { state.coupon = null; renderSummary(); updateMbar(); return; }
+    const code = ci.value.trim().toUpperCase();
+    if (CONFIG.coupons[code]) { state.coupon = code; renderSummary(); updateMbar(); refreshPayBtn(); toast(`🎉 ${code} applied`); }
+    else { $("#couponMsg").innerHTML = `<span style="color:var(--red-2)">That code isn't valid</span>`; }
+  };
+  if (ci) ci.onkeydown = e => { if (e.key === "Enter") cb.click(); };
+}
+function summaryHelp() {
+  return `<div class="help"><span style="font-size:22px">💬</span><div>Questions about a workshop?<br /><a href="https://wa.me/${CONFIG.whatsappSupport}?text=${encodeURIComponent("Hi BFC, I have a question about a workshop booking.")}" target="_blank" rel="noopener">Chat with us on WhatsApp →</a></div></div>`;
+}
+function refreshPayBtn() { const b = $("#payBtn"); if (b) b.textContent = `🔒 Pay ${money(pricing().total)}`; }
+
+/* ---------- Mobile bar ---------- */
+function updateMbar() {
+  const bar = $("#mbar");
+  if (state.step > 3) { bar.style.display = "none"; return; }
+  bar.style.display = "";
+  $("#mbarTotal").textContent = money(pricing().total);
+  $("#mbarLabel").textContent = state.workshopId ? `${ws().title}${state.qty > 1 ? " · " + state.qty + " tickets" : ""}` : "Select a workshop";
+  const btn = $("#mbarBtn");
+  if (state.step === 3) { btn.textContent = `Pay ${money(pricing().total)}`; btn.disabled = false; }
+  else { btn.textContent = "Continue →"; btn.disabled = !canContinue(); }
+}
+
+/* ---------- Main render ---------- */
+function render(scroll = true) {
+  renderStepper();
+  const panel = $("#panel");
+  panel.innerHTML = [stepWorkshop, stepSlot, stepDetails, stepPayment, stepConfirm][state.step]();
+  renderSummary();
+  updateMbar();
+  bind();
+  if (scroll && window.scrollY > $("#stepper").offsetTop - 80) {
+    $("#stepper").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+
+function go(dir) {
+  if (dir > 0 && state.step === 2 && !validateDetails(true)) return;
+  if (dir > 0 && !canContinue()) return;
+  state.step = Math.max(0, Math.min(4, state.step + dir));
+  render();
+}
+
+/* ---------- Validation ---------- */
+function validateDetails(show) {
+  const errs = {};
+  if (state.name.trim().length < 2) errs.name = "Please enter your name";
+  const digits = state.phone.replace(/\D/g, "");
+  if (!/^[6-9]\d{9}$/.test(digits)) errs.phone = "Enter a valid 10-digit mobile number";
+  if (state.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(state.email)) errs.email = "That email doesn't look right";
+  if (!state.waiver) errs.waiver = "Please accept the waiver to continue";
+  if (show) {
+    for (const k of ["name", "phone", "email", "waiver"]) {
+      const e = $("#e-" + k); if (e) e.textContent = errs[k] || "";
+      const inp = $("#f-" + k); if (inp && inp.classList) inp.classList.toggle("invalid", !!errs[k]);
+    }
+    const first = Object.keys(errs)[0];
+    if (first) $("#f-" + first)?.focus();
+  }
+  return Object.keys(errs).length === 0;
+}
+
+/* ---------- Events ---------- */
+function bind() {
+  $$("[data-nav]").forEach(b => b.onclick = () => go(b.dataset.nav === "next" ? 1 : -1));
+
+  $$("[data-ws]").forEach(b => b.onclick = () => {
+    if (state.workshopId !== b.dataset.ws) { state.date = null; state.time = null; state.qty = 1; }
+    state.workshopId = b.dataset.ws;
+    render(false);
+  });
+
+  $$("[data-date]").forEach(b => b.onclick = () => {
+    const sl = $("#dates").scrollLeft;
+    state.date = b.dataset.date; state.time = null;
+    render(false);
+    $("#dates").scrollLeft = sl;
+  });
+  $$("[data-time]").forEach(b => b.onclick = () => {
+    const sl = $("#dates").scrollLeft;
+    state.time = b.dataset.time; render(false); $("#dates").scrollLeft = sl;
+  });
+  $$("[data-scroll]").forEach(b => b.onclick = () => $("#dates").scrollBy({ left: +b.dataset.scroll * 320, behavior: "smooth" }));
+  const sel = $(".date.selected"), strip = $("#dates");
+  if (sel && strip && strip.scrollLeft === 0) strip.scrollLeft = sel.offsetLeft - strip.offsetLeft - (strip.clientWidth - sel.offsetWidth) / 2;
+  $$("[data-qty]").forEach(b => b.onclick = () => {
+    const sl = $("#dates").scrollLeft;
+    state.qty = Math.max(1, Math.min(CONFIG.maxTicketsPerBooking, state.qty + +b.dataset.qty)); render(false); $("#dates").scrollLeft = sl;
+  });
+
+  const form = $("#detailsForm");
+  if (form) {
+    const sync = () => {
+      state.name = $("#f-name").value;
+      state.phone = $("#f-phone").value;
+      state.email = $("#f-email").value.trim();
+      state.notes = $("#f-notes").value;
+      state.level = (form.querySelector('input[name="level"]:checked') || {}).value || state.level;
+      state.waOptIn = $("#f-wa").checked;
+      state.waiver = $("#f-waiver").checked;
+      const ok = canContinue();
+      $$('[data-nav="next"]').forEach(b => b.disabled = false);  // allow click to surface errors
+      updateMbar(); $("#mbarBtn").disabled = false;
+      return ok;
+    };
+    form.oninput = e => {
+      if (e.target.id === "f-phone") {
+        const d = e.target.value.replace(/\D/g, "").slice(0, 10);
+        e.target.value = d.length > 5 ? d.slice(0, 5) + " " + d.slice(5) : d;
+      }
+      sync();
+      if (e.target.classList.contains("invalid")) validateDetails(true);
+    };
+    form.onchange = sync;
+    form.onsubmit = e => { e.preventDefault(); go(1); };
+    $$('[data-nav="next"]').forEach(b => b.disabled = false);
+    $("#mbarBtn").disabled = false;
+  }
+
+  $$("[data-pay]").forEach(b => b.onclick = () => { state.payMethod = b.dataset.pay; render(false); });
+  $$("[data-upi]").forEach(b => b.onclick = () => { state.upiApp = b.dataset.upi; $$(".upi-app").forEach(x => x.classList.toggle("selected", x === b)); });
+  const cardNo = $("#cardNo");
+  if (cardNo) {
+    cardNo.oninput = () => { cardNo.value = cardNo.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(); };
+    $("#cardExp").oninput = e => { const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d; };
+  }
+  const payBtn = $("#payBtn");
+  if (payBtn) payBtn.onclick = pay;
+
+  if (state.step === 4) {
+    drawQR($("#qr"), state.booking.id);
+    const b = state.booking;
+    $("#waSelf").href = `https://wa.me/91${b.phone}?text=${encodeURIComponent(waMessage(b))}`;
+    $("#icsBtn").onclick = () => downloadICS(b);
+    $("#againBtn").onclick = () => {
+      Object.assign(state, { step: 0, workshopId: null, date: null, time: null, qty: 1, coupon: null, booking: null, waiver: false });
+      render();
+    };
+  }
+}
+
+$("#mbarBtn").onclick = () => state.step === 3 ? pay() : go(1);
+
+/* ---------- Payment (simulated) ---------- */
+function pay() {
+  const w = ws(), p = pricing();
+  // Re-check seat availability at pay time
+  const slot = slotsFor(w, state.date).find(s => s.time === state.time);
+  if (!slot || slot.left < state.qty) { toast("Sorry — that slot just filled up. Pick another time."); state.step = 1; state.time = null; render(); return; }
+
+  const ov = $("#overlay");
+  $("#procTitle").textContent = state.payMethod === "upi" ? "Waiting for UPI approval…" : "Processing payment…";
+  $("#procSub").textContent = "Please don't close this window";
+  ov.classList.add("show");
+  setTimeout(() => { $("#procTitle").textContent = "Payment successful ✓"; $("#procSub").textContent = "Reserving your spot & sending WhatsApp confirmation…"; }, 1600);
+  setTimeout(() => {
+    ov.classList.remove("show");
+    const id = "BFC-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
+    const key = `${w.id}|${state.date}|${state.time}`;
+    booked[key] = (booked[key] || 0) + state.qty;
+    localStorage.setItem(BOOKED_KEY, JSON.stringify(booked));
+    const digits = state.phone.replace(/\D/g, "");
+    state.booking = {
+      id, workshop: w.title, duration: w.duration, date: state.date, time: state.time, qty: state.qty,
+      name: state.name.trim(), phone: digits, phoneFmt: digits.slice(0, 5) + " " + digits.slice(5),
+      email: state.email, total: p.total, waOptIn: state.waOptIn,
+      method: { upi: "UPI", card: "Card", nb: "Netbanking" }[state.payMethod],
+    };
+    // Keep a local log of bookings (stand-in for the backend)
+    const log = JSON.parse(localStorage.getItem("bfc_bookings_v1") || "[]");
+    log.push({ ...state.booking, level: state.level, notes: state.notes, createdAt: new Date().toISOString() });
+    localStorage.setItem("bfc_bookings_v1", JSON.stringify(log));
+    state.step = 4;
+    render();
+  }, 3000);
+}
+
+/* ---------- Calendar (.ics) ---------- */
+function downloadICS(b) {
+  const w = CONFIG.workshops.find(x => x.title === b.workshop);
+  const start = parseISO(b.date); const [h, m] = b.time.split(":").map(Number); start.setHours(h, m);
+  const mins = /(\d+(?:\.\d+)?)\s*hr/.test(w.duration) ? parseFloat(RegExp.$1) * 60 : parseInt(w.duration) || 120;
+  const end = new Date(start.getTime() + mins * 60000);
+  const f = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+  const ics = [
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BFC//Bookings//EN", "BEGIN:VEVENT",
+    `UID:${b.id}@bfc`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
+    `SUMMARY:${b.workshop} — ${CONFIG.clubName}`,
+    `LOCATION:${CONFIG.venue.name}\\, ${CONFIG.venue.address}`,
+    `DESCRIPTION:Booking ID ${b.id} · ${b.qty} ticket(s). Arrive 15 minutes early.`,
+    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:BFC workshop in 2 hours", "END:VALARM",
+    "END:VEVENT", "END:VCALENDAR",
+  ].join("\r\n");
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+  a.download = `${b.id}.ics`; a.click();
+  toast("📅 Calendar invite downloaded");
+}
+
+/* ---------- Ticket code (visual placeholder for a real QR) ---------- */
+function drawQR(canvas, text) {
+  const n = 29, ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#fff"; ctx.fillRect(0, 0, n, n);
+  let s = hash(text);
+  const rnd = () => (s = (Math.imul(s ^ (s >>> 15), 2246822507) + 0x9e3779b9) >>> 0) / 4294967296;
+  ctx.fillStyle = "#111";
+  const finder = (x, y) => { ctx.fillRect(x, y, 7, 7); ctx.clearRect(x + 1, y + 1, 5, 5); ctx.fillStyle = "#fff"; ctx.fillRect(x + 1, y + 1, 5, 5); ctx.fillStyle = "#111"; ctx.fillRect(x + 2, y + 2, 3, 3); };
+  for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+    const inF = (x < 8 && y < 8) || (x > n - 9 && y < 8) || (x < 8 && y > n - 9);
+    if (!inF && rnd() > .52) ctx.fillRect(x, y, 1, 1);
+  }
+  finder(0, 0); finder(n - 7, 0); finder(0, n - 7);
+}
+
+/* ---------- Toast ---------- */
+let tt;
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
+
+/* ---------- Init ---------- */
+$("#yr").textContent = new Date().getFullYear();
+$("#helpTop").href = `https://wa.me/${CONFIG.whatsappSupport}`;
+// Deep link support: index.html?workshop=fundamentals jumps straight to slot selection
+const qp = new URLSearchParams(location.search).get("workshop");
+if (qp && CONFIG.workshops.some(w => w.id === qp)) { state.workshopId = qp; state.step = 1; }
+render(false);
+</script>
+</body>
+</html>
