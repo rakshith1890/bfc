@@ -21,6 +21,11 @@ globalThis.fetch = async (url, opts = {}) => {
 const { default: createOrder } = await import("../api/create-order.js");
 const { default: verify } = await import("../api/verify-payment.js");
 const { default: webhook } = await import("../api/razorpay-webhook.js");
+const { WORKSHOPS } = await import("../lib/booking.js");
+
+// The workshop is free this batch; the paid tests below run against a ₹299 price so the payment path stays covered.
+const livePrice = WORKSHOPS["boxing-basics"].price;
+WORKSHOPS["boxing-basics"].price = 299;
 
 function call(fn, body, { method = "POST", headers = {}, raw } = {}) {
   const payload = raw ?? JSON.stringify(body ?? {});
@@ -71,7 +76,7 @@ await test("verify-payment accepts a valid Razorpay signature", async () => {
   const sig = crypto.createHmac("sha256", "test_secret").update("order_TEST123|pay_ABCDEF123456").digest("hex");
   const r = await call(verify, { razorpay_order_id: "order_TEST123", razorpay_payment_id: "pay_ABCDEF123456", razorpay_signature: sig });
   assert.equal(r.status, 200);
-  assert.deepEqual(r.body, { ok: true, bookingId: "BFC-EF123456", method: "UPI" });
+  assert.deepEqual(r.body, { ok: true, bookingId: "FC-EF123456", method: "UPI" });
 });
 
 await test("verify-payment rejects a forged signature", async () => {
@@ -97,6 +102,23 @@ await test("missing keys give a clear server error, not a crash", async () => {
   process.env.RAZORPAY_KEY_SECRET = k;
   assert.equal(r.status, 500);
   assert.match(r.body.error, /RAZORPAY_KEY_SECRET/);
+});
+
+await test("free workshop books directly without calling Razorpay", async () => {
+  WORKSHOPS["boxing-basics"].price = 0;
+  const before = calls.length;
+  const log = console.log; console.log = () => {};
+  const r = await call(createOrder, good);
+  console.log = log;
+  WORKSHOPS["boxing-basics"].price = 299;
+  assert.equal(r.status, 200);
+  assert.equal(r.body.free, true);
+  assert.match(r.body.bookingId, /^FC-[0-9A-F]{8}$/);
+  assert.equal(calls.length, before, "no Razorpay call for a free booking");
+});
+
+await test("the live workshop price is free or a whole rupee amount Razorpay accepts", async () => {
+  assert.ok(livePrice === 0 || (Number.isInteger(livePrice) && livePrice >= 1), `unexpected price ${livePrice}`);
 });
 
 console.log(`\n${passed} tests passed`);

@@ -1,7 +1,8 @@
 // POST /api/create-order
 // Body: { workshopId, date, time, qty, coupon, name, phone, email, level, notes, waOptIn }
-// Returns: { orderId, amount, currency, keyId }
-import { quote, razorpay, readJson, send, handler, env, HttpError } from "../lib/booking.js";
+// Returns: { orderId, amount, currency, keyId }, or { free: true, bookingId } when the total is ₹0
+import crypto from "node:crypto";
+import { quote, razorpay, readJson, send, handler, env, HttpError, bookingIdFor } from "../lib/booking.js";
 
 const clip = (v, n) => String(v ?? "").slice(0, n);
 
@@ -13,6 +14,17 @@ export default handler(async (req, res) => {
 
   const q = quote(b);
   // TODO (with a database): check and hold seats for this slot here, before taking payment.
+
+  // Free workshop: there is nothing to charge (Razorpay rejects ₹0 orders), so confirm the booking directly.
+  if (q.total === 0) {
+    const bookingId = bookingIdFor(crypto.randomBytes(6).toString("hex"));
+    console.log("FREE BOOKING CONFIRMED", JSON.stringify({
+      bookingId, workshop: q.workshop.title, date: b.date, time: b.time, qty: q.qty,
+      name: clip(b.name, 80).trim(), phone: "91" + b.phone, email: clip(b.email, 120), whatsappOptIn: !!b.waOptIn,
+    }));
+    // TODO: save the booking to a database and send the WhatsApp confirmation, as the webhook does for paid bookings.
+    return send(res, 200, { free: true, bookingId });
+  }
 
   const order = await razorpay("POST", "/orders", {
     amount: q.total * 100, // paise
