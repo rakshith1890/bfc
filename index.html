@@ -4,7 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Book a Boxing Workshop — Brutal Fight Club</title>
-<meta name="description" content="Book your slot for a Brutal Fight Club boxing workshop. Pick a session, pay online and get your confirmation on WhatsApp." />
+<meta name="claude:search" content="A booking page for a beginner boxing workshop, in a dark fight-poster style with red accents. It lists what you learn (stance, footwork, the four core punches, defence, pad work) and the session plan, then lets visitors pick a date and slot, enter details, pay by UPI, card or netbanking, and get an e-ticket with a WhatsApp confirmation preview. A class or event ticket checkout." />
+<meta name="description" content="Book the Brutal Fight Club Boxing Basics Workshop — ₹299 per person. Pick a session, pay online and get your confirmation on WhatsApp." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -146,6 +147,42 @@
   .ws.selected .check { background: var(--red); border-color: var(--red); }
   .check svg { width: 14px; height: 14px; opacity: 0; }
   .ws.selected .check svg { opacity: 1; }
+
+
+  /* ---------- Workshop overview ---------- */
+  .about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
+  .tag-pill { display: inline-block; font-size: 12px; font-weight: 700; color: var(--red-2); background: rgba(225,29,42,.12); border: 1px solid rgba(225,29,42,.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
+  .price-tag { text-align: right; flex: none; }
+  .price-tag b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; color: var(--text); display: block; }
+  .price-tag small { color: var(--muted); font-size: 13px; }
+  .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
+  .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .facts b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; }
+  .facts span { font-size: 13px; color: var(--muted); }
+  h3.sec { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
+  .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 30px; }
+  .learn-item { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+  .learn-item .num { width: 30px; height: 30px; border-radius: 8px; background: var(--red); color: #fff; font-family: var(--display); font-size: 16px; display: grid; place-items: center; flex: none; }
+  .learn-item b { display: block; font-size: 15px; }
+  .learn-item p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+  .agenda { list-style: none; margin: 0 0 30px; padding: 0; border-left: 2px solid var(--line); }
+  .agenda li { position: relative; display: flex; gap: 16px; padding: 8px 0 8px 18px; font-size: 15px; }
+  .agenda li::before { content: ""; position: absolute; left: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--bg-2); }
+  .agenda .when { width: 60px; flex: none; color: var(--red-2); font-weight: 700; white-space: nowrap; }
+  .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
+  .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
+  .ticks li { display: flex; gap: 10px; align-items: baseline; }
+  .ticks li::before { content: "✓"; color: var(--green); font-weight: 800; }
+  .ticks.bring li::before { content: "•"; color: var(--red-2); }
+  .muted { color: var(--muted); font-size: 14px; }
+  @media (max-width: 640px) {
+    .learn, .two { grid-template-columns: 1fr; }
+    .about-head { flex-direction: column; gap: 6px; }
+    .price-tag { text-align: left; }
+    .facts b { font-size: 20px; }
+    .actions .muted { display: none; }
+  }
 
   /* ---------- Dates & slots ---------- */
   .label-row { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; }
@@ -335,8 +372,8 @@
   footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--dim); font-size: 13px; }
   footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 
-  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); background: #fff; color: #111; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 200; transition: transform .3s; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
-  .toast.show { transform: translate(-50%, 0); }
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 120px); background: #fff; color: #111; padding: 12px 18px; border-radius: 12px; font-weight: 600; font-size: 14px; z-index: 200; transition: transform .3s, visibility .3s; visibility: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .toast.show { transform: translate(-50%, 0); visibility: visible; }
 
   /* ---------- Responsive ---------- */
   @media (max-width: 980px) {
@@ -388,14 +425,14 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Bookings open · Limited spots</span>
-      <h1>Step into<br />the ring. <em>Book your<br />workshop.</em></h1>
-      <p class="lead">Pick a workshop, choose your slot, pay securely and get your confirmation straight on WhatsApp. Takes under 2 minutes.</p>
+      <span class="eyebrow">Boxing Basics Workshop · Bookings open</span>
+      <h1>Learn to box<br />in 2 hours. <em>Just ₹299.</em></h1>
+      <p class="lead">A beginner-friendly, coach-led workshop: stance, footwork, the four core punches, defence and pad work. Pick a slot, pay online and get your confirmation on WhatsApp.</p>
     </div>
     <div class="hero-stats">
+      <div class="stat"><b>₹299</b><span>Per person</span></div>
+      <div class="stat"><b>2 hrs</b><span>Hands-on</span></div>
       <div class="stat"><b>16</b><span>Max per batch</span></div>
-      <div class="stat"><b>All</b><span>Levels welcome</span></div>
-      <div class="stat"><b>🥊</b><span>Gloves provided</span></div>
     </div>
   </div>
 </section>
@@ -456,61 +493,37 @@ const CONFIG = {
   },
   workshops: [
     {
-      id: "fundamentals",
-      title: "Boxing Fundamentals",
-      tag: "Beginner",
-      glyph: "🥊",
+      id: "boxing-basics",
+      title: "Boxing Basics Workshop",
+      tag: "Beginner friendly",
       art: "linear-gradient(135deg, #7f1d1d 0%, #1a0a0b 70%)",
-      desc: "Stance, footwork, the jab-cross and defence basics. Zero experience needed.",
+      desc: "A hands-on 2-hour session that takes you from never having thrown a punch to hitting pads with a coach.",
       duration: "2 hrs",
-      level: "Beginner",
-      price: 1499,
-      mrp: 1999,
+      level: "All levels",
+      price: 299,
       capacity: 16,
       // weekday (0=Sun … 6=Sat) → start times (24h)
-      schedule: { 6: ["07:00", "17:00"], 0: ["07:00", "17:00"] },
-    },
-    {
-      id: "conditioning",
-      title: "Fight Conditioning",
-      tag: "All levels",
-      glyph: "🔥",
-      art: "linear-gradient(135deg, #9a3412 0%, #1a0d07 70%)",
-      desc: "High-intensity rounds of bag work, skipping and core built like a fighter's camp.",
-      duration: "90 min",
-      level: "All levels",
-      price: 999,
-      mrp: 1299,
-      capacity: 20,
-      schedule: { 2: ["06:30", "19:00"], 4: ["06:30", "19:00"], 6: ["09:00"] },
-    },
-    {
-      id: "sparring",
-      title: "Technique & Sparring Lab",
-      tag: "Intermediate",
-      glyph: "⚡",
-      art: "linear-gradient(135deg, #1e3a8a 0%, #0a0c1a 70%)",
-      desc: "Combinations, counters and controlled sparring with coach feedback on every round.",
-      duration: "2.5 hrs",
-      level: "Intermediate",
-      price: 2499,
-      mrp: 2999,
-      capacity: 12,
-      schedule: { 6: ["10:30"], 0: ["10:30"] },
-    },
-    {
-      id: "women",
-      title: "Women's Boxing & Self-Defence",
-      tag: "Women only",
-      glyph: "💪",
-      art: "linear-gradient(135deg, #831843 0%, #1a0a12 70%)",
-      desc: "Confidence-first boxing and practical self-defence in a women-only batch.",
-      duration: "2 hrs",
-      level: "All levels",
-      price: 1299,
-      mrp: 1599,
-      capacity: 16,
-      schedule: { 0: ["09:00"], 3: ["18:30"] },
+      schedule: { 6: ["07:00", "10:00", "17:00"], 0: ["07:00", "10:00", "17:00"], 3: ["18:30"] },
+      learn: [
+        ["Stance & guard", "Set up a balanced fighting stance and keep your guard up to protect yourself."],
+        ["Footwork", "Move in, out and around your opponent without losing balance."],
+        ["The 4 core punches", "Jab, cross, hook and uppercut, with correct form so you hit hard and safely."],
+        ["Combinations", "Link punches into real combos: 1-2, 1-2-3 and jab-cross-hook-cross."],
+        ["Defence basics", "Slip, block and roll to avoid getting hit, then counter."],
+        ["Pad work with a coach", "Put it all together on the pads and feel your power and timing click."],
+        ["Hand wrapping", "Wrap your hands the right way to protect your wrists and knuckles."],
+        ["Fighter conditioning", "Skipping, shadow-boxing rounds and core work boxers use to stay sharp."],
+      ],
+      agenda: [
+        ["15 min", "Warm-up & hand wrapping"],
+        ["20 min", "Stance, guard & footwork drills"],
+        ["30 min", "Punch technique: jab, cross, hook, uppercut"],
+        ["20 min", "Defence: slips, blocks & rolls"],
+        ["25 min", "Combinations & pad work with the coach"],
+        ["10 min", "Finisher round & cool-down"],
+      ],
+      included: ["Coach-led session", "Gloves & hand wraps", "Small batch, max 16", "No experience needed"],
+      bring: ["Comfortable workout clothes", "Water bottle", "Small towel", "Indoor sports shoes"],
     },
   ],
 };
@@ -566,10 +579,10 @@ function availableDates(w) {
 }
 
 /* ---------- State ---------- */
-const STEPS = ["Workshop", "Slot", "Details", "Payment"];
+const STEPS = ["Workshop", "Date & time", "Details", "Payment"];
 const state = {
   step: 0,
-  workshopId: null, date: null, time: null, qty: 1,
+  workshopId: CONFIG.workshops[0].id, date: null, time: null, qty: 1,
   name: "", phone: "", email: "", level: "Beginner", notes: "", waOptIn: true, waiver: false,
   coupon: null, payMethod: "upi", upiApp: "gpay",
   booking: null,
@@ -581,7 +594,7 @@ function pricing() {
   const sub = w.price * state.qty;
   const pct = state.coupon ? CONFIG.coupons[state.coupon] : 0;
   const disc = Math.round(sub * pct / 100);
-  return { sub, disc, total: sub - disc, save: (w.mrp - w.price) * state.qty, pct };
+  return { sub, disc, total: sub - disc, pct };
 }
 
 function canContinue() {
@@ -607,31 +620,42 @@ function renderStepper() {
 const checkSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>`;
 
 function stepWorkshop() {
+  const w = ws();
   return `
   <div class="step">
-    <h2>Choose your workshop</h2>
-    <p class="sub">All workshops are led by BFC coaches. Gloves &amp; wraps provided — just bring water and a towel.</p>
-    <div class="workshops" role="radiogroup" aria-label="Workshops">
-      ${CONFIG.workshops.map(w => `
-        <button type="button" class="ws ${state.workshopId === w.id ? "selected" : ""}" data-ws="${w.id}" role="radio" aria-checked="${state.workshopId === w.id}">
-          <div class="ws-art" style="--art:${w.art}">
-            <span class="tag">${esc(w.tag)}</span>
-            <span class="glyph" aria-hidden="true">${w.glyph}</span>
-          </div>
-          <span class="check">${checkSvg}</span>
-          <div class="ws-body">
-            <div class="ws-title">${esc(w.title)}</div>
-            <div class="ws-desc">${esc(w.desc)}</div>
-            <div class="ws-meta">
-              <span class="pill">⏱ ${esc(w.duration)}</span>
-              <span class="pill">📶 ${esc(w.level)}</span>
-              <span class="pill">👥 ${w.capacity} max</span>
-            </div>
-            <div class="ws-price"><span><b>${money(w.price)}</b><s>${money(w.mrp)}</s></span><small>per person</small></div>
-          </div>
-        </button>`).join("")}
+    <div class="about-head">
+      <div>
+        <span class="tag-pill">${esc(w.tag)}</span>
+        <h2>${esc(w.title)}</h2>
+        <p class="sub">${esc(w.desc)}</p>
+      </div>
+      <div class="price-tag"><b>${money(w.price)}</b><small>per person</small></div>
     </div>
-    ${actions(false)}
+    <div class="facts">
+      <div><b>${esc(w.duration)}</b><span>Hands-on training</span></div>
+      <div><b>${w.capacity}</b><span>Max per batch</span></div>
+      <div><b>0</b><span>Experience needed</span></div>
+    </div>
+
+    <h3 class="sec">What you'll learn</h3>
+    <div class="learn">
+      ${w.learn.map(([t, d], i) => `<div class="learn-item"><span class="num">${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}
+    </div>
+
+    <h3 class="sec">How the 2 hours run</h3>
+    <ol class="agenda">
+      ${w.agenda.map(([t, d]) => `<li><span class="when">${esc(t)}</span><span>${esc(d)}</span></li>`).join("")}
+    </ol>
+
+    <div class="two">
+      <div class="box"><h3 class="sec">Included</h3><ul class="ticks">${w.included.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+      <div class="box"><h3 class="sec">What to bring</h3><ul class="ticks bring">${w.bring.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
+    </div>
+
+    <div class="actions">
+      <span class="muted">${money(w.price)} per person · pay online to confirm</span>
+      <button type="button" class="btn btn-primary" data-nav="next">Pick a date →</button>
+    </div>
   </div>`;
 }
 
@@ -893,13 +917,12 @@ function renderSummary() {
           <input class="input" id="couponIn" placeholder="Coupon code" value="${state.coupon || ""}" aria-label="Coupon code" />
           <button type="button" class="btn btn-ghost" id="couponBtn">${state.coupon ? "Remove" : "Apply"}</button>
         </div>
-        <div class="coupon-msg" id="couponMsg">${state.coupon ? `<span class="ok" style="color:var(--green)">✓ ${state.coupon} applied — ${CONFIG.coupons[state.coupon]}% off</span>` : `<span style="color:var(--dim)">Try <b>FIRSTPUNCH</b> for 10% off</span>`}</div>
+        <div class="coupon-msg" id="couponMsg">${state.coupon ? `<span class="ok" style="color:var(--green)">✓ ${state.coupon} applied — ${CONFIG.coupons[state.coupon]}% off</span>` : ""}</div>
         <div class="totals">
           <div><span>${money(w.price)} × ${state.qty} ticket${state.qty > 1 ? "s" : ""}</span><span>${money(p.sub)}</span></div>
           ${p.disc ? `<div class="disc"><span>Coupon (${p.pct}%)</span><span>−${money(p.disc)}</span></div>` : ""}
           <div><span>Booking fee</span><span>${money(0)}</span></div>
           <div class="grand"><span>Total</span><span>${money(p.total)}</span></div>
-          <div class="disc" style="font-size:12px"><span>You save ${money(p.save + p.disc)} vs walk-in price</span><span></span></div>
         </div>` : ""}
       </div>
       <div class="sum-foot">
@@ -1046,7 +1069,7 @@ function bind() {
     $("#waSelf").href = `https://wa.me/91${b.phone}?text=${encodeURIComponent(waMessage(b))}`;
     $("#icsBtn").onclick = () => downloadICS(b);
     $("#againBtn").onclick = () => {
-      Object.assign(state, { step: 0, workshopId: null, date: null, time: null, qty: 1, coupon: null, booking: null, waiver: false });
+      Object.assign(state, { step: 0, workshopId: CONFIG.workshops[0].id, date: null, time: null, qty: 1, coupon: null, booking: null, waiver: false });
       render();
     };
   }
