@@ -1,0 +1,11 @@
+{
+  "name": "bfc-booking",
+  "private": true,
+  "type": "module",
+  "description": "Brutal Fight Club workshop booking page with Razorpay payments",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "dev": "vercel dev",
+    "test": "node test/api.test.js"
+  }
+}

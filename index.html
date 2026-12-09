@@ -262,18 +262,21 @@
   .waiver input { accent-color: var(--red); }
 
   /* ---------- Payment ---------- */
-  .pay-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 18px; }
-  .pay-tab { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px; display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; }
-  .pay-tab.selected { border-color: var(--red); background: rgba(225,29,42,.1); }
-  .pay-tab .ico { width: 30px; height: 30px; border-radius: 8px; background: var(--card-2); display: grid; place-items: center; font-size: 15px; }
-  .upi-apps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-  .upi-app { background: var(--card); border: 1.5px solid var(--line); border-radius: 12px; padding: 12px 6px; font-size: 12px; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-  .upi-app.selected { border-color: var(--red); }
-  .upi-app .ic { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; font-weight: 800; font-size: 13px; color: #fff; }
-  .or { display: flex; align-items: center; gap: 12px; color: var(--dim); font-size: 12px; margin: 4px 0 14px; text-transform: uppercase; letter-spacing: 1px; }
-  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
   .demo-note { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: #fcd34d; background: rgba(245,179,1,.08); border: 1px solid rgba(245,179,1,.3); padding: 12px 14px; border-radius: 12px; margin-top: 6px; }
   .secure { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px; color: var(--dim); margin-top: 12px; }
+
+  .review { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 6px 18px; }
+  .rv-row { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .rv-row:last-child { border-bottom: 0; }
+  .rv-row span { color: var(--muted); }
+  .rv-row b { text-align: right; font-weight: 600; }
+  .rv-total { font-size: 17px; }
+  .rv-total span { color: var(--text); font-weight: 700; }
+  .rv-total b { font-weight: 800; }
+  .methods { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; }
+  .methods span { font-size: 12px; font-weight: 600; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 10px; }
+  .pay-err { color: var(--red-2); font-size: 14px; margin-top: 12px; }
+  .pay-err:empty { display: none; }
 
   /* ---------- Buttons ---------- */
   .actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -387,8 +390,7 @@
     .panel { padding: 18px; }
     .workshops { grid-template-columns: 1fr; }
     .grid-2 { grid-template-columns: 1fr; gap: 0; }
-    .pay-tabs { grid-template-columns: 1fr; }
-    .stepper li { font-size: 10px; letter-spacing: .5px; }
+      .stepper li { font-size: 10px; letter-spacing: .5px; }
     .stepper li .lbl { display: none; }
     .stepper li.active .lbl { display: inline; }
     .top-links .chip-link.hide-sm { display: none; }
@@ -466,7 +468,7 @@
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Brutal Fight Club. All rights reserved.</span>
-    <span>Booking prototype · payments &amp; WhatsApp are simulated</span>
+    <span>Payments secured by Razorpay</span>
   </div>
 </footer>
 
@@ -486,6 +488,12 @@ const CONFIG = {
     mapsUrl: "https://maps.google.com/?q=Brutal+Fight+Club",
   },
   bookingWindowDays: 21,                    // how far ahead people can book
+  payments: {
+    // "razorpay": real Razorpay Checkout via the /api functions (deploy on Vercel)
+    // "demo":     simulated payment, for previews with no backend (add ?demo=1 to the URL to force it)
+    mode: new URLSearchParams(location.search).has("demo") || location.protocol === "file:" ? "demo" : "razorpay",
+    apiBase: "",                            // same origin; set e.g. "https://bfc-booking.vercel.app" if the page is hosted elsewhere
+  },
   maxTicketsPerBooking: 4,
   coupons: {                                // code: percent off
     FIRSTPUNCH: 10,
@@ -584,7 +592,7 @@ const state = {
   step: 0,
   workshopId: CONFIG.workshops[0].id, date: null, time: null, qty: 1,
   name: "", phone: "", email: "", level: "Beginner", notes: "", waOptIn: true, waiver: false,
-  coupon: null, payMethod: "upi", upiApp: "gpay",
+  coupon: null,
   booking: null,
 };
 
@@ -776,45 +784,31 @@ function stepDetails() {
 }
 
 function stepPayment() {
-  const p = pricing();
-  const apps = [
-    { id: "gpay", name: "GPay", bg: "#1a73e8", t: "G" },
-    { id: "phonepe", name: "PhonePe", bg: "#5f259f", t: "Pe" },
-    { id: "paytm", name: "Paytm", bg: "#00baf2", t: "P" },
-    { id: "other", name: "Other UPI", bg: "#3f3f46", t: "⋯" },
-  ];
-  const methodBody = {
-    upi: `
-      <div class="upi-apps">${apps.map(a => `<button type="button" class="upi-app ${state.upiApp === a.id ? "selected" : ""}" data-upi="${a.id}"><span class="ic" style="background:${a.bg}">${a.t}</span>${a.name}</button>`).join("")}</div>
-      <div class="or">or pay with UPI ID</div>
-      <div class="field"><input class="input" id="upiId" placeholder="yourname@okaxis" aria-label="UPI ID" /></div>`,
-    card: `
-      <div class="field"><label for="cardNo">Card number</label><input class="input" id="cardNo" inputmode="numeric" placeholder="4111 1111 1111 1111" maxlength="19" /></div>
-      <div class="grid-2">
-        <div class="field"><label for="cardExp">Expiry</label><input class="input" id="cardExp" inputmode="numeric" placeholder="MM / YY" maxlength="7" /></div>
-        <div class="field"><label for="cardCvv">CVV</label><input class="input" id="cardCvv" inputmode="numeric" placeholder="•••" maxlength="4" type="password" /></div>
-      </div>
-      <div class="field"><label for="cardName">Name on card</label><input class="input" id="cardName" placeholder="${esc(state.name || "Name")}" /></div>`,
-    nb: `
-      <div class="field"><label for="bank">Select your bank</label>
-        <select class="input" id="bank">${["HDFC Bank", "ICICI Bank", "State Bank of India", "Axis Bank", "Kotak Mahindra Bank", "Other banks"].map(b => `<option>${b}</option>`).join("")}</select>
-      </div>`,
-  };
+  const p = pricing(), w = ws();
+  const demo = CONFIG.payments.mode === "demo";
+  const row = (k, v) => `<div class="rv-row"><span>${k}</span><b>${v}</b></div>`;
   return `
   <div class="step">
-    <h2>Payment</h2>
-    <p class="sub">Review your booking and pay to confirm your spot.</p>
-    <div class="pay-tabs" role="tablist">
-      ${[["upi", "UPI", "📱"], ["card", "Card", "💳"], ["nb", "Netbanking", "🏦"]].map(([id, n, i]) =>
-        `<button type="button" role="tab" aria-selected="${state.payMethod === id}" class="pay-tab ${state.payMethod === id ? "selected" : ""}" data-pay="${id}"><span class="ico">${i}</span>${n}</button>`).join("")}
+    <h2>Review &amp; pay</h2>
+    <p class="sub">Check your booking, then pay securely to lock in your spot.</p>
+    <div class="review">
+      ${row("Workshop", esc(w.title))}
+      ${row("Date", fmtDateLong(state.date))}
+      ${row("Time", `${fmtTime(state.time)} · ${esc(w.duration)}`)}
+      ${row("Name", esc(state.name.trim()))}
+      ${row("WhatsApp", "+91 " + esc(state.phone))}
+      ${row("Tickets", `${state.qty} × ${money(w.price)}`)}
+      ${p.disc ? row(`Coupon ${esc(state.coupon)}`, "−" + money(p.disc)) : ""}
+      <div class="rv-row rv-total"><span>Total to pay</span><b>${money(p.total)}</b></div>
     </div>
-    ${methodBody[state.payMethod]}
-    <div class="demo-note"><span>⚠️</span><span><b>Prototype mode:</b> no money is charged. A payment gateway (e.g. Razorpay) plugs in here later — clicking pay simulates a successful payment.</span></div>
+    <div class="methods"><span>UPI</span><span>Cards</span><span>Netbanking</span><span>Wallets</span></div>
+    ${demo ? `<div class="demo-note"><span>⚠️</span><span><b>Demo mode:</b> no money is charged and the payment is simulated. On the live site this button opens Razorpay.</span></div>` : ""}
+    <div class="pay-err" id="payErr" role="alert"></div>
     <div class="actions keep">
       <button type="button" class="btn btn-ghost" data-nav="back">← Back</button>
       <button type="button" class="btn btn-primary" id="payBtn">🔒 Pay ${money(p.total)}</button>
     </div>
-    <div class="secure">🔒 256-bit encrypted · UPI · Visa · Mastercard · RuPay</div>
+    <div class="secure">🔒 Payments are processed securely by Razorpay. We never see your card details or UPI PIN.</div>
   </div>`;
 }
 
@@ -862,7 +856,7 @@ function stepConfirm() {
         <div class="perf"></div>
         <div class="ticket-bot">
           <canvas id="qr" width="29" height="29" aria-label="Ticket QR code"></canvas>
-          <p>Show this code at the front desk.<br /><b>Arrive 15 min early.</b><br />Paid ${money(b.total)} via ${b.method}</p>
+          <p>Show this code at the front desk.<br /><b>Arrive 15 min early.</b><br />Paid ${money(b.total)} via ${esc(b.method)}${b.paymentId ? `<br /><small style="color:#777">Payment ID: ${esc(b.paymentId)}</small>` : ""}</p>
         </div>
       </div>
     </div>
@@ -1053,13 +1047,6 @@ function bind() {
     $("#mbarBtn").disabled = false;
   }
 
-  $$("[data-pay]").forEach(b => b.onclick = () => { state.payMethod = b.dataset.pay; render(false); });
-  $$("[data-upi]").forEach(b => b.onclick = () => { state.upiApp = b.dataset.upi; $$(".upi-app").forEach(x => x.classList.toggle("selected", x === b)); });
-  const cardNo = $("#cardNo");
-  if (cardNo) {
-    cardNo.oninput = () => { cardNo.value = cardNo.value.replace(/\D/g, "").slice(0, 16).replace(/(.{4})/g, "$1 ").trim(); };
-    $("#cardExp").oninput = e => { const d = e.target.value.replace(/\D/g, "").slice(0, 4); e.target.value = d.length > 2 ? d.slice(0, 2) + " / " + d.slice(2) : d; };
-  }
   const payBtn = $("#payBtn");
   if (payBtn) payBtn.onclick = pay;
 
@@ -1077,38 +1064,122 @@ function bind() {
 
 $("#mbarBtn").onclick = () => state.step === 3 ? pay() : go(1);
 
-/* ---------- Payment (simulated) ---------- */
-function pay() {
+/* ---------- Payment ---------- */
+let paying = false;
+function payError(msg) {
+  const e = $("#payErr"); if (e) e.textContent = msg;
+  toast(msg);
+}
+function setPaying(on, label) {
+  paying = on;
+  for (const b of [$("#payBtn"), $("#mbarBtn")]) {
+    if (!b) continue;
+    b.disabled = on;
+    b.textContent = on ? (label || "Opening payment…") : (b.id === "payBtn" ? `🔒 Pay ${money(pricing().total)}` : `Pay ${money(pricing().total)}`);
+  }
+}
+function overlay(title, sub) {
+  const ov = $("#overlay");
+  if (!title) { ov.classList.remove("show"); return; }
+  $("#procTitle").textContent = title; $("#procSub").textContent = sub || "";
+  ov.classList.add("show");
+}
+async function api(path, body) {
+  const res = await fetch(CONFIG.payments.apiBase + path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+  });
+  let data = {};
+  try { data = await res.json(); } catch (_) {}
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`);
+  return data;
+}
+let rzpLoading;
+function loadRazorpay() {
+  if (window.Razorpay) return Promise.resolve();
+  return rzpLoading ||= new Promise((ok, fail) => {
+    const sc = document.createElement("script");
+    sc.src = "https://checkout.razorpay.com/v1/checkout.js";
+    sc.onload = ok;
+    sc.onerror = () => { rzpLoading = null; fail(new Error("Couldn't load Razorpay. Check your connection and try again.")); };
+    document.head.appendChild(sc);
+  });
+}
+
+async function pay() {
+  if (paying) return;
   const w = ws(), p = pricing();
-  // Re-check seat availability at pay time
   const slot = slotsFor(w, state.date).find(s => s.time === state.time);
   if (!slot || slot.left < state.qty) { toast("Sorry — that slot just filled up. Pick another time."); state.step = 1; state.time = null; render(); return; }
+  $("#payErr") && ($("#payErr").textContent = "");
 
-  const ov = $("#overlay");
-  $("#procTitle").textContent = state.payMethod === "upi" ? "Waiting for UPI approval…" : "Processing payment…";
-  $("#procSub").textContent = "Please don't close this window";
-  ov.classList.add("show");
-  setTimeout(() => { $("#procTitle").textContent = "Payment successful ✓"; $("#procSub").textContent = "Reserving your spot & sending WhatsApp confirmation…"; }, 1600);
-  setTimeout(() => {
-    ov.classList.remove("show");
-    const id = "BFC-" + Date.now().toString(36).slice(-4).toUpperCase() + Math.random().toString(36).slice(2, 5).toUpperCase();
-    const key = `${w.id}|${state.date}|${state.time}`;
-    booked[key] = (booked[key] || 0) + state.qty;
-    localStorage.setItem(BOOKED_KEY, JSON.stringify(booked));
-    const digits = state.phone.replace(/\D/g, "");
-    state.booking = {
-      id, workshop: w.title, duration: w.duration, date: state.date, time: state.time, qty: state.qty,
-      name: state.name.trim(), phone: digits, phoneFmt: digits.slice(0, 5) + " " + digits.slice(5),
-      email: state.email, total: p.total, waOptIn: state.waOptIn,
-      method: { upi: "UPI", card: "Card", nb: "Netbanking" }[state.payMethod],
-    };
-    // Keep a local log of bookings (stand-in for the backend)
-    const log = JSON.parse(localStorage.getItem("bfc_bookings_v1") || "[]");
-    log.push({ ...state.booking, level: state.level, notes: state.notes, createdAt: new Date().toISOString() });
-    localStorage.setItem("bfc_bookings_v1", JSON.stringify(log));
-    state.step = 4;
-    render();
-  }, 3000);
+  if (CONFIG.payments.mode === "demo") {
+    setPaying(true, "Processing…");
+    overlay("Processing payment…", "Demo mode: no money is charged");
+    setTimeout(() => overlay("Payment successful ✓", "Reserving your spot…"), 1400);
+    setTimeout(() => {
+      overlay(null); setPaying(false);
+      finalize({ id: "BFC-" + Date.now().toString(36).slice(-6).toUpperCase(), total: p.total, method: "Demo" });
+    }, 2600);
+    return;
+  }
+
+  setPaying(true);
+  const digits = state.phone.replace(/\D/g, "");
+  try {
+    const [order] = await Promise.all([
+      api("/api/create-order", {
+        workshopId: w.id, date: state.date, time: state.time, qty: state.qty, coupon: state.coupon,
+        name: state.name.trim(), phone: digits, email: state.email, level: state.level, notes: state.notes, waOptIn: state.waOptIn,
+      }),
+      loadRazorpay(),
+    ]);
+    const rzp = new window.Razorpay({
+      key: order.keyId,
+      order_id: order.orderId,
+      amount: order.amount,
+      currency: order.currency,
+      name: CONFIG.clubName,
+      description: `${w.title} · ${fmtDateShort(state.date)}, ${fmtTime(state.time)} · ${state.qty} ticket${state.qty > 1 ? "s" : ""}`,
+      prefill: { name: state.name.trim(), email: state.email, contact: "+91" + digits },
+      notes: { date: state.date, time: state.time, qty: String(state.qty) },
+      theme: { color: "#e11d2a" },
+      modal: { ondismiss: () => setPaying(false), confirm_close: true },
+      handler: async resp => {
+        overlay("Confirming your payment…", "Please don't close this window");
+        try {
+          const v = await api("/api/verify-payment", resp);
+          overlay(null); setPaying(false);
+          finalize({ id: v.bookingId, total: order.amount / 100, method: v.method || "Razorpay", paymentId: resp.razorpay_payment_id });
+        } catch (e) {
+          overlay(null); setPaying(false);
+          payError(`Payment received but we couldn't confirm it automatically. Please WhatsApp us with payment ID ${resp.razorpay_payment_id}.`);
+        }
+      },
+    });
+    rzp.on("payment.failed", r => {
+      setPaying(false);
+      payError(`Payment failed: ${(r.error && r.error.description) || "please try again"}. No money was taken.`);
+    });
+    rzp.open();
+  } catch (e) {
+    setPaying(false);
+    payError(e.message || "Couldn't start the payment. Please try again.");
+  }
+}
+
+function finalize({ id, total, method, paymentId }) {
+  const w = ws();
+  const key = `${w.id}|${state.date}|${state.time}`;
+  booked[key] = (booked[key] || 0) + state.qty;
+  try { localStorage.setItem(BOOKED_KEY, JSON.stringify(booked)); } catch (_) {}
+  const digits = state.phone.replace(/\D/g, "");
+  state.booking = {
+    id, paymentId, workshop: w.title, duration: w.duration, date: state.date, time: state.time, qty: state.qty,
+    name: state.name.trim(), phone: digits, phoneFmt: digits.slice(0, 5) + " " + digits.slice(5),
+    email: state.email, total, waOptIn: state.waOptIn, method,
+  };
+  state.step = 4;
+  render();
 }
 
 /* ---------- Calendar (.ics) ---------- */
