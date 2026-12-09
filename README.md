@@ -13,6 +13,7 @@ api/verify-payment.js    checks Razorpay's payment signature after checkout
 api/razorpay-webhook.js  receives payment.captured: where saving the booking and WhatsApp go
 lib/booking.js           prices, coupons and shared helpers for the API
 test/api.test.js         API tests (Razorpay mocked): `npm test`
+videos/                  2-second clips for the "Previous series" section (see videos/README.md)
 ```
 
 ## Razorpay setup (Vercel, free tier)

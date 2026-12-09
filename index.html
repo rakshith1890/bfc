@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Book a Boxing Workshop — Brutal Fight Club</title>
-<meta name="claude:search" content="A booking page for a beginner boxing workshop, in a dark fight-poster style with red accents. It lists what you learn (stance, footwork, the four core punches, defence, pad work) and the session plan, then lets visitors pick a date and slot, enter details, pay by UPI, card or netbanking, and get an e-ticket with a WhatsApp confirmation preview. A class or event ticket checkout." />
-<meta name="description" content="Book the Brutal Fight Club Boxing Basics Workshop — ₹299 per person. Pick a session, pay online and get your confirmation on WhatsApp." />
+<title>Fight Club · Season 1 · Series 3</title>
+<meta name="claude:search" content="A booking page for a beginner boxing workshop, in a dark fight-poster style with red accents. It lists what you learn (stance, footwork, the four core punches, defence, pad work) and the session plan, then lets visitors pick a date and slot, enter details, book a free spot, and get an e-ticket. A class or event ticket checkout." />
+<meta name="description" content="Book the Fight Club Boxing Basics Workshop — free this batch (usually ₹500). Pick a session and book your spot. Powered by Purvik Munugapati." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <style>
   :root {
-    --bg: #0b0b0c;
-    --bg-2: #121214;
-    --card: #17171a;
-    --card-2: #1e1e22;
-    --line: #2a2a30;
-    --text: #f4f4f5;
-    --muted: #a1a1aa;
-    --dim: #71717a;
-    --red: #e11d2a;
-    --red-2: #ff3b47;
-    --red-glow: rgba(225, 29, 42, .35);
-    --gold: #f5b301;
+    --bg: #07070a;
+    --bg-2: #0e0e12;
+    --card: #131318;
+    --card-2: #1a1a21;
+    --line: #25252d;
+    --text: #f6f1e9;
+    --muted: #aaa39a;
+    --dim: #6f6a64;
+    --red: #d7263d;
+    --red-2: #ff4d5e;
+    --red-glow: rgba(215, 38, 61, .35);
+    --gold: #e8c26b;
     --green: #22c55e;
     --wa: #25d366;
     --radius: 16px;
-    --display: "Anton", "Impact", "Arial Narrow", sans-serif;
-    --body: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --display: "Big Shoulders Display", "Impact", "Arial Narrow", sans-serif;
+    --display-w: 900;
+    --body: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
@@ -52,11 +53,11 @@
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
   .logo {
     width: 40px; height: 40px; border-radius: 10px; background: var(--red);
-    display: grid; place-items: center; font-family: var(--display); font-size: 17px; letter-spacing: .5px;
+    display: grid; place-items: center; font-family: var(--display); font-weight: var(--display-w); font-size: 17px; letter-spacing: .5px;
     box-shadow: 0 6px 20px var(--red-glow); transform: skew(-6deg);
   }
   .logo span { transform: skew(6deg); }
-  .brand-name { font-family: var(--display); font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
+  .brand-name { font-family: var(--display); font-weight: var(--display-w); font-size: 20px; letter-spacing: 1px; text-transform: uppercase; }
   .brand-name small { display: block; font-family: var(--body); font-size: 11px; letter-spacing: 2px; color: var(--muted); font-weight: 600; margin-top: -2px; }
   .top-links { display: flex; gap: 8px; align-items: center; }
   .chip-link {
@@ -82,15 +83,22 @@
   .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--red-2); box-shadow: 0 0 0 4px rgba(255,59,71,.2); animation: pulse 2s infinite; }
   @keyframes pulse { 50% { box-shadow: 0 0 0 8px rgba(255,59,71,0); } }
   h1 {
-    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase;
     font-size: clamp(42px, 6.4vw, 84px); line-height: .95; margin: 14px 0 16px; letter-spacing: .5px;
   }
   h1 em { font-style: normal; color: var(--red); -webkit-text-stroke: 0; }
   .hero p.lead { color: var(--muted); font-size: 17px; max-width: 520px; margin: 0; }
   .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .stat { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-radius: 14px; padding: 16px; }
-  .stat b { font-family: var(--display); font-weight: 400; font-size: 30px; display: block; line-height: 1; }
+  .stat b { font-family: var(--display); font-weight: var(--display-w); font-size: 30px; display: block; line-height: 1; }
   .stat span { font-size: 12px; color: var(--muted); }
+  .stat b s, .price-tag s, .was { color: var(--dim); font-size: .6em; text-decoration-thickness: 2px; text-decoration-color: var(--red-2); margin-right: 4px; }
+  .stat-free b { color: var(--gold); }
+  .offer { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 12px; margin: 0 0 16px; }
+  .offer s { font-family: var(--display); font-weight: var(--display-w); font-size: 28px; color: var(--dim); text-decoration-thickness: 3px; text-decoration-color: var(--red-2); }
+  .offer b { font-family: var(--display); font-weight: var(--display-w); font-size: 44px; line-height: 1; letter-spacing: 1px; color: var(--gold); }
+  .offer span { font-size: 13px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); line-height: 1.35; align-self: center; }
+  .free { color: var(--gold); font-weight: 800; }
 
   /* ---------- Layout ---------- */
   main .wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; padding: 32px 0 80px; align-items: start; }
@@ -109,7 +117,7 @@
   .stepper li span.n { color: var(--red-2); margin-right: 4px; }
 
   .panel { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
-  .panel h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 30px; letter-spacing: .5px; margin: 0 0 4px; }
+  .panel h2 { font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; font-size: 30px; letter-spacing: .5px; margin: 0 0 4px; }
   .panel .sub { color: var(--muted); margin: 0 0 22px; }
   .step { animation: rise .35s ease; }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
@@ -132,7 +140,7 @@
   }
   .ws-art .glyph { position: absolute; right: 12px; bottom: -6px; font-size: 64px; opacity: .9; filter: drop-shadow(0 6px 12px rgba(0,0,0,.5)); }
   .ws-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-  .ws-title { font-family: var(--display); font-weight: 400; font-size: 22px; text-transform: uppercase; letter-spacing: .4px; line-height: 1.05; }
+  .ws-title { font-family: var(--display); font-weight: var(--display-w); font-size: 22px; text-transform: uppercase; letter-spacing: .4px; line-height: 1.05; }
   .ws-desc { font-size: 13px; color: var(--muted); }
   .ws-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
   .pill { font-size: 12px; color: var(--muted); background: var(--card-2); border: 1px solid var(--line); padding: 3px 9px; border-radius: 999px; }
@@ -153,22 +161,22 @@
   .about-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; }
   .tag-pill { display: inline-block; font-size: 12px; font-weight: 700; color: var(--red-2); background: rgba(225,29,42,.12); border: 1px solid rgba(225,29,42,.35); padding: 4px 10px; border-radius: 999px; margin-bottom: 10px; }
   .price-tag { text-align: right; flex: none; }
-  .price-tag b { font-family: var(--display); font-weight: 400; font-size: 46px; line-height: 1; color: var(--text); display: block; }
+  .price-tag b { font-family: var(--display); font-weight: var(--display-w); font-size: 46px; line-height: 1; color: var(--text); display: block; }
   .price-tag small { color: var(--muted); font-size: 13px; }
+  .price-tag b.free { color: var(--gold); }
   .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 28px; }
   .facts div { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
-  .facts b { display: block; font-family: var(--display); font-weight: 400; font-size: 24px; line-height: 1.1; }
+  .facts b { display: block; font-family: var(--display); font-weight: var(--display-w); font-size: 24px; line-height: 1.1; }
   .facts span { font-size: 13px; color: var(--muted); }
   h3.sec { margin: 0 0 12px; font-size: 13px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--muted); }
   .learn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 30px; }
   .learn-item { display: flex; gap: 12px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
-  .learn-item .num { width: 30px; height: 30px; border-radius: 8px; background: var(--red); color: #fff; font-family: var(--display); font-size: 16px; display: grid; place-items: center; flex: none; }
+  .learn-item .num { width: 30px; height: 30px; border-radius: 8px; background: var(--red); color: #fff; font-family: var(--display); font-weight: var(--display-w); font-size: 16px; display: grid; place-items: center; flex: none; }
   .learn-item b { display: block; font-size: 15px; }
   .learn-item p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
   .agenda { list-style: none; margin: 0 0 30px; padding: 0; border-left: 2px solid var(--line); }
   .agenda li { position: relative; display: flex; gap: 16px; padding: 8px 0 8px 18px; font-size: 15px; }
   .agenda li::before { content: ""; position: absolute; left: -6px; top: 15px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px var(--bg-2); }
-  .agenda .when { width: 60px; flex: none; color: var(--red-2); font-weight: 700; white-space: nowrap; }
   .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .box { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
   .ticks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; }
@@ -197,7 +205,7 @@
     border-radius: 14px; padding: 10px 6px; text-align: center; transition: .2s; position: relative;
   }
   .date .dow { font-size: 11px; font-weight: 700; letter-spacing: 1px; color: var(--muted); text-transform: uppercase; }
-  .date .day { font-family: var(--display); font-size: 28px; line-height: 1.1; }
+  .date .day { font-family: var(--display); font-weight: var(--display-w); font-size: 28px; line-height: 1.1; }
   .date .mon { font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: 1px; }
   .date .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); margin: 6px auto 0; }
   .date .dot.low { background: var(--gold); }
@@ -207,8 +215,8 @@
   .date.selected { background: var(--red); border-color: var(--red); }
   .date.selected .dow, .date.selected .mon { color: rgba(255,255,255,.85); }
   .date.selected .dot { background: #fff; }
-  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--dim); margin: 8px 0 22px; }
-  .legend i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+  .sunday-note { display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); margin: 10px 0 22px; }
+  .sunday-note b { color: var(--text); }
 
   .slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
   .slot {
@@ -289,15 +297,13 @@
   .btn-primary:disabled { background: #3a1a1d; color: #a07a7d; box-shadow: none; cursor: not-allowed; }
   .btn-ghost { background: transparent; color: var(--muted); border: 1px solid var(--line); }
   .btn-ghost:hover { color: var(--text); border-color: #444; }
-  .btn-wa { background: var(--wa); color: #062d14; }
-  .btn-wa:hover { filter: brightness(1.08); }
   .btn-block { width: 100%; }
 
   /* ---------- Summary ---------- */
   aside.summary { position: sticky; top: 84px; }
   .sum-card { background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
   .sum-head { padding: 18px 20px; background: linear-gradient(135deg, rgba(225,29,42,.22), transparent); border-bottom: 1px solid var(--line); }
-  .sum-head h3 { margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: 20px; letter-spacing: .5px; }
+  .sum-head h3 { margin: 0; font-family: var(--display); font-weight: var(--display-w); text-transform: uppercase; font-size: 20px; letter-spacing: .5px; }
   .sum-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; }
   .sum-row { display: flex; gap: 12px; align-items: flex-start; }
   .sum-row .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); display: grid; place-items: center; flex: none; font-size: 15px; }
@@ -332,7 +338,7 @@
   .proc span { color: var(--muted); font-size: 13px; }
 
   /* ---------- Confirmation ---------- */
-  .confirm { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: start; }
+  .confirm { display: grid; grid-template-columns: minmax(0, 520px); gap: 24px; align-items: start; }
   .success-head { text-align: left; margin-bottom: 20px; grid-column: 1 / -1; display: flex; gap: 18px; align-items: center; }
   .tick { width: 64px; height: 64px; border-radius: 50%; background: var(--green); display: grid; place-items: center; flex: none; box-shadow: 0 0 0 8px rgba(34,197,94,.15); animation: pop .5s cubic-bezier(.2,1.6,.4,1); }
   @keyframes pop { from { transform: scale(0); } }
@@ -342,13 +348,13 @@
 
   .ticket { background: #f6f3ee; color: #111; border-radius: 18px; overflow: hidden; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,.45); }
   .ticket-top { background: var(--red); color: #fff; padding: 18px 22px; display: flex; justify-content: space-between; align-items: center; }
-  .ticket-top .tn { font-family: var(--display); font-size: 22px; letter-spacing: 1px; text-transform: uppercase; }
+  .ticket-top .tn { font-family: var(--display); font-weight: var(--display-w); font-size: 22px; letter-spacing: 1px; text-transform: uppercase; }
   .ticket-top .tid { font-size: 12px; font-weight: 700; background: rgba(0,0,0,.2); padding: 5px 10px; border-radius: 999px; letter-spacing: 1px; }
   .ticket-mid { padding: 20px 22px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
   .ticket-mid .full { grid-column: 1 / -1; }
   .ticket-mid .k { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: #777; font-weight: 700; }
   .ticket-mid .v { font-weight: 700; font-size: 15px; }
-  .ticket-mid .v.big { font-family: var(--display); font-weight: 400; font-size: 26px; text-transform: uppercase; line-height: 1.05; }
+  .ticket-mid .v.big { font-family: var(--display); font-weight: var(--display-w); font-size: 26px; text-transform: uppercase; line-height: 1.05; }
   .perf { position: relative; height: 0; border-top: 2px dashed #cfc8bd; margin: 0 22px; }
   .perf::before, .perf::after { content: ""; position: absolute; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--bg-2); }
   .perf::before { left: -36px; } .perf::after { right: -36px; }
@@ -357,18 +363,6 @@
   .ticket-bot p { margin: 0; font-size: 13px; color: #444; }
   .ticket-bot p b { color: #111; }
 
-  .phone-mock { background: #0b141a; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
-  .wa-head { background: #1f2c34; padding: 12px 14px; display: flex; gap: 10px; align-items: center; }
-  .wa-head .av { width: 36px; height: 36px; border-radius: 50%; background: var(--red); display: grid; place-items: center; font-family: var(--display); font-size: 13px; }
-  .wa-head b { font-size: 14px; display: flex; align-items: center; gap: 4px; }
-  .wa-head small { font-size: 11px; color: #8696a0; display: block; }
-  .wa-body { padding: 16px 12px 18px; min-height: 260px; background-color: #0b141a; background-image: radial-gradient(rgba(255,255,255,.035) 1px, transparent 1px); background-size: 14px 14px; }
-  .wa-day { text-align: center; margin-bottom: 10px; }
-  .wa-day span { font-size: 11px; background: #182229; color: #8696a0; padding: 4px 10px; border-radius: 8px; }
-  .bubble { background: #005c4b; color: #e9edef; border-radius: 10px 0 10px 10px; padding: 9px 10px 6px; font-size: 13px; line-height: 1.45; margin-left: 24px; white-space: pre-wrap; position: relative; animation: rise .5s .3s both; }
-  .bubble .time { display: block; text-align: right; font-size: 10px; color: rgba(233,237,239,.6); margin-top: 2px; }
-  .bubble .time .ticks { color: #53bdeb; }
-  .wa-cap { font-size: 12px; color: var(--muted); margin: 10px 2px 0; display: flex; gap: 6px; align-items: center; }
   .confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; grid-column: 1 / -1; }
 
   /* ---------- Footer ---------- */
@@ -407,37 +401,297 @@
     .actions .btn-primary { display: none; }
     .actions.keep .btn-primary { display: inline-flex; }
   }
+
+  /* ---------- Centred layout (phase 1) ---------- */
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; padding: 72px 0 56px; gap: 32px; }
+  .hero .wrap > div:first-child { display: flex; flex-direction: column; align-items: center; }
+  .hero p.lead { margin-inline: auto; max-width: 560px; }
+  .offer { justify-content: center; }
+  .hero-stats { width: min(640px, 100%); }
+  .stat { text-align: center; }
+
+  main .wrap { grid-template-columns: minmax(0, 820px); justify-content: center; }
+  aside.summary { position: static; }
+  .stepper li { text-align: center; }
+
+  .panel { padding: 32px; }
+  .panel h2, .panel .sub, h3.sec { text-align: center; }
+  .about-head { flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+  .price-tag { text-align: center; }
+  .facts div { text-align: center; }
+  .agenda { border-left: 0; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .agenda li { padding: 6px 0 6px 20px; }
+  .agenda li::before { left: 0; top: 14px; width: 8px; height: 8px; }
+  .box { text-align: center; }
+  .ticks { align-items: center; }
+  .label-row { justify-content: center; position: relative; }
+  .label-row .scroll-btns { position: absolute; right: 0; }
+  .sunday-note { justify-content: center; text-align: center; }
+  .dates { justify-content: safe center; }
+  .qty-row { text-align: left; }
+  .slots { grid-template-columns: repeat(auto-fit, minmax(170px, 220px)); justify-content: center; }
+  .slot { text-align: center; }
+  .success-head { justify-content: center; text-align: center; flex-direction: column; }
+  .confirm { justify-content: center; }
+  .confirm-actions { justify-content: center; }
+  footer .wrap { justify-content: center; text-align: center; flex-direction: column; align-items: center; gap: 4px; }
+
+  /* ---------- Premium theme (phase 2) ---------- */
+  body {
+    background:
+      radial-gradient(1200px 600px at 50% -200px, rgba(215,38,61,.10), transparent 70%),
+      var(--bg);
+    letter-spacing: -.005em;
+  }
+  body::after {
+    content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 300; opacity: .05; mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .hero::before {
+    background:
+      radial-gradient(700px 360px at 50% 0%, rgba(215,38,61,.28), transparent 65%),
+      radial-gradient(500px 260px at 50% 110%, rgba(232,194,107,.07), transparent 70%);
+  }
+  h1 { font-size: clamp(54px, 8vw, 112px); line-height: .88; letter-spacing: .01em; margin: 18px 0 22px; }
+  h1 em {
+    font-family: var(--display);
+    background: linear-gradient(100deg, var(--red-2), var(--red) 60%, #a3162a); -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-right: .08em;
+  }
+  .eyebrow {
+    padding: 7px 14px; border-radius: 999px; border: 1px solid rgba(255,77,94,.28); background: rgba(215,38,61,.08);
+    font-size: 11px; letter-spacing: 2.4px;
+  }
+  .hero p.lead { font-size: 18px; color: #c4bdb3; line-height: 1.6; }
+  .offer b { font-size: 56px; background: linear-gradient(180deg, #f6dc9b, var(--gold) 55%, #b98c35); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .offer s { font-size: 30px; }
+  .offer span { color: var(--text); opacity: .75; letter-spacing: 2px; font-size: 12px; }
+
+  .stat, .panel, .sum-card, .box, .learn-item, .facts div, .qty-row, .review, .help, .slot, .date {
+    background: linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01)) , var(--card);
+    border-color: rgba(255,255,255,.07);
+  }
+  .panel { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0)) , var(--bg-2); box-shadow: 0 30px 80px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.05); border-radius: 22px; }
+  .stat { border-radius: 16px; box-shadow: inset 0 1px 0 rgba(255,255,255,.05); }
+  .stat b { font-size: 36px; letter-spacing: .02em; }
+  .stat-free b { color: var(--gold); }
+  .panel h2 { font-size: 40px; letter-spacing: .02em; }
+  .panel .sub { font-size: 15px; }
+  h3.sec, .label-row h3 { font-size: 11px; letter-spacing: 3px; color: var(--gold); font-weight: 700; }
+  .tag-pill { background: rgba(232,194,107,.1); border-color: rgba(232,194,107,.35); color: var(--gold); letter-spacing: 1px; text-transform: uppercase; font-size: 11px; }
+  .price-tag b { font-size: 58px; }
+  .price-tag b.free { background: linear-gradient(180deg, #f6dc9b, var(--gold) 55%, #b98c35); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .facts b { font-size: 30px; }
+  .learn-item { border-radius: 14px; transition: border-color .25s, transform .25s; }
+  .learn-item:hover { border-color: rgba(215,38,61,.45); transform: translateY(-2px); }
+  .learn-item .num { background: linear-gradient(140deg, var(--red-2), var(--red) 60%, #8f1222); border-radius: 10px; font-size: 18px; box-shadow: 0 6px 18px var(--red-glow); }
+  .agenda li::before { background: var(--gold); box-shadow: 0 0 10px rgba(232,194,107,.6); }
+  .ticks.bring li::before { color: var(--gold); }
+
+  .btn { border-radius: 999px; letter-spacing: .02em; }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--red-2), var(--red) 55%, #a3162a);
+    box-shadow: 0 10px 30px var(--red-glow), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #ff6372, var(--red-2) 55%, var(--red)); }
+  .btn-primary:disabled { background: #2a1418; }
+  .stepper li::before { height: 3px; }
+  .stepper li.done::before { background: linear-gradient(90deg, var(--red), var(--red-2)); }
+  .date.selected { background: linear-gradient(160deg, var(--red-2), var(--red) 60%, #a3162a); box-shadow: 0 10px 26px var(--red-glow); }
+  .slot .left.low { color: var(--gold); }
+  .sum-head { background: linear-gradient(120deg, rgba(215,38,61,.22), rgba(215,38,61,0) 70%); }
+  .totals .grand span.free, .rv-total b.free, .free { color: var(--gold); }
+  .input { border-radius: 12px; }
+  footer { border-top-color: rgba(255,255,255,.06); }
+  footer b { color: var(--text); font-weight: 700; }
+
+  /* ---------- Motion (phase 3) ---------- */
+  .progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 250; transform-origin: 0 50%; transform: scaleX(var(--p, 0));
+    background: linear-gradient(90deg, var(--red), var(--red-2) 60%, var(--gold)); box-shadow: 0 0 14px var(--red-glow); }
+
+  .hero::before { transform: translate3d(0, calc(var(--sy, 0) * .35px), 0) scale(calc(1 + var(--sy, 0) * .0004)); }
+  .hero .wrap { transform: translate3d(0, calc(var(--sy, 0) * .18px), 0); opacity: calc(1 - var(--sy, 0) / 900); }
+
+  .intro { opacity: 0; transform: translateY(26px); animation: introIn .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i) * 110ms + 120ms); }
+  @keyframes introIn { to { opacity: 1; transform: none; } }
+  h1 .line { display: block; overflow: hidden; padding: 0 .1em .12em; margin-bottom: -.12em; }
+  h1 .line > span { display: inline-block; transform: translateY(110%) rotate(3deg); transform-origin: 0 100%;
+    animation: lineUp 1.05s cubic-bezier(.2,.8,.2,1) forwards; animation-delay: calc(var(--i) * 130ms + 120ms); }
+  @keyframes lineUp { to { transform: none; } }
+
+
+
+  .rv { opacity: 0; transform: translateY(30px) scale(.98); filter: blur(4px);
+    transition: opacity .75s ease var(--d, 0ms), transform .9s cubic-bezier(.2,.7,.2,1) var(--d, 0ms), filter .75s ease var(--d, 0ms); }
+  .rv.in { opacity: 1; transform: none; filter: none; }
+
+  .learn-item { position: relative; overflow: hidden; }
+  .learn-item::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(215,38,61,.18), transparent 65%); }
+  .learn-item:hover::after { opacity: 1; }
+
+  .btn-primary { position: relative; overflow: hidden; }
+  .btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transition: left .6s ease; pointer-events: none; }
+  .btn-primary:hover:not(:disabled)::after { left: 130%; }
+  .date, .slot, .stat { transition: transform .25s ease, border-color .25s, box-shadow .25s; }
+  .date:not(:disabled):hover, .slot:not(:disabled):hover, .stat:hover { transform: translateY(-3px); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .intro, h1 .line > span { animation: none; opacity: 1; transform: none; }
+    .progress { display: none; }
+    .hero::before, .hero .wrap { transform: none; opacity: 1; }
+  }
+
+  /* ---------- Clean & minimal (round 2, phase 1) ---------- */
+  body::after { opacity: .035; }
+  .hero { border-bottom: 0; }
+  .hero::before { background: radial-gradient(640px 340px at 50% 0%, rgba(215,38,61,.22), transparent 70%); }
+  .hero .wrap { min-height: min(92vh, 860px); align-content: center; padding: 120px 0 100px; }
+  .eyebrow { background: none; border: 0; padding: 0; font-size: 11px; letter-spacing: 4px; color: var(--muted); }
+  .eyebrow::before { display: none; }
+  h1 { font-size: clamp(72px, 13vw, 168px); line-height: .85; margin: 26px 0 18px; }
+  h1 em { padding-right: .06em; }
+  .season { margin: 0; display: flex; align-items: center; gap: 16px; font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.4vw, 28px); letter-spacing: .28em; text-transform: uppercase; color: var(--text); }
+  .season i { width: 6px; height: 6px; border-radius: 50%; background: var(--red-2); }
+  .powered { margin: 14px 0 0; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .powered b { color: var(--gold); font-weight: 700; }
+  .offer { margin: 56px 0 28px; gap: 4px 14px; }
+  .offer b { font-size: 48px; }
+  .offer s { font-size: 24px; }
+  .offer span { font-size: 12px; letter-spacing: .2em; opacity: .7; }
+  .hero-cta { padding: 16px 34px; font-size: 15px; }
+  .hero-meta { margin: 18px 0 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
+
+  main .wrap { grid-template-columns: minmax(0, 760px); padding: 40px 0 140px; gap: 40px; }
+  .stepper { margin-bottom: 36px; }
+  .panel { padding: 56px 56px 44px; border-radius: 28px; box-shadow: 0 40px 100px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.04); }
+  .panel h2 { font-size: 44px; }
+  .panel .sub { margin-bottom: 8px; font-size: 16px; }
+  .about-head { margin-bottom: 8px; }
+  h3.sec { margin: 56px 0 22px; }
+  .learn { gap: 14px; margin-bottom: 0; }
+  .learn-item { padding: 22px; gap: 16px; align-items: flex-start; text-align: left; }
+  .learn-item .num { background: none; box-shadow: none; color: var(--red-2); width: auto; height: auto; font-size: 22px; line-height: 1.1; }
+  .learn-item b { font-size: 16px; }
+  .learn-item p { font-size: 14px; margin-top: 4px; }
+  .bring-line { margin: 0; text-align: center; color: var(--muted); font-size: 15px; line-height: 2; }
+  .bring-line i { display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--dim); margin: 0 14px; vertical-align: middle; }
+  .actions { margin-top: 56px; padding-top: 28px; border-top-color: rgba(255,255,255,.06); }
+  .slots { margin-top: 8px; }
+  .slot { padding: 18px; }
+  .qty-row { margin-top: 32px; padding: 20px 22px; }
+  .help { border: 0; background: none; padding: 0; margin: 0; justify-content: center; text-align: center; display: block; font-size: 13px; color: var(--dim); }
+  .help a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+  .help a:hover { color: var(--text); }
+  footer { padding: 40px 0 48px; }
+
+  @media (max-width: 640px) {
+    .hero .wrap { min-height: 86vh; padding: 80px 0 64px; }
+    .season { letter-spacing: .2em; }
+    .panel { padding: 32px 20px 24px; border-radius: 22px; }
+    .panel h2 { font-size: 34px; }
+    h3.sec { margin: 40px 0 16px; }
+    .learn-item { padding: 18px; }
+  }
+
+  /* ---------- Activities timeline (round 2, phase 2) ---------- */
+  .acts { position: relative; list-style: none; margin: 0 auto; padding: 0 0 0 52px; max-width: 520px; text-align: left; }
+  .acts::before, .acts::after { content: ""; position: absolute; left: 17px; top: 34px; width: 2px; border-radius: 2px; }
+  .acts::before { bottom: 34px; background: rgba(255,255,255,.08); }
+  .acts::after { height: calc((100% - 68px) * var(--fill, 0));
+    background: linear-gradient(180deg, var(--red-2), var(--red) 60%, var(--gold)); box-shadow: 0 0 12px var(--red-glow); transition: height .15s linear; }
+  .act { position: relative; display: flex; gap: 18px; align-items: baseline; padding: 22px 0;
+    opacity: .22; transform: translateX(18px); filter: blur(1.5px);
+    transition: opacity .55s ease, transform .7s cubic-bezier(.2,.7,.2,1), filter .55s ease; }
+  .act::before { content: ""; position: absolute; left: -41px; top: 31px; width: 12px; height: 12px; border-radius: 50%;
+    background: var(--bg-2); border: 2px solid rgba(255,255,255,.2); transition: background .4s, border-color .4s, box-shadow .4s, transform .4s; }
+  .act.on { opacity: 1; transform: none; filter: none; }
+  .act.on::before { background: var(--red-2); border-color: var(--red-2); box-shadow: 0 0 0 6px rgba(255,77,94,.14); }
+  .act.current::before { background: var(--gold); border-color: var(--gold); transform: scale(1.25);
+    box-shadow: 0 0 0 8px rgba(232,194,107,.14), 0 0 20px rgba(232,194,107,.55); }
+  .act .num { font-family: var(--display); font-weight: 900; font-size: 15px; letter-spacing: .12em; color: var(--dim); min-width: 26px; transition: color .4s; }
+  .act.on .num { color: var(--red-2); }
+  .act.current .num { color: var(--gold); }
+  .act b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(24px, 3.4vw, 32px); line-height: 1.05;
+    text-transform: uppercase; letter-spacing: .02em; }
+  .act p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+  @media (max-width: 640px) {
+    .acts { padding-left: 40px; }
+    .acts::before, .acts::after { left: 11px; }
+    .act { padding: 18px 0; gap: 12px; }
+    .act::before { left: -35px; top: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .act { opacity: 1; transform: none; filter: none; transition: none; }
+  }
+
+  /* ---------- Previous series: drifting reels ---------- */
+  .past { padding: 40px 0 24px; overflow: hidden; }
+  .past-head { text-align: center; margin-bottom: 40px; }
+  .past-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+  .past h2 { margin: 14px 0 0; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(40px, 6vw, 64px); line-height: .95; text-transform: uppercase; letter-spacing: .02em; }
+  .reels { display: flex; flex-direction: column; gap: 12px; }
+  .reel { --gap: 12px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent); }
+  .reel-track, .reel-dup { display: flex; gap: var(--gap); }
+  .reel-track { width: max-content; animation: reelLeft var(--dur, 40s) linear infinite; will-change: transform; }
+  .reel-right .reel-track { animation-name: reelRight; }
+  .reel:hover .reel-track { animation-play-state: paused; }
+  @keyframes reelLeft  { from { transform: translateX(0); } to { transform: translateX(calc(-50% - var(--gap) / 2)); } }
+  @keyframes reelRight { from { transform: translateX(calc(-50% - var(--gap) / 2)); } to { transform: translateX(0); } }
+  .clip { position: relative; flex: none; margin: 0; width: clamp(140px, 17vw, 220px); aspect-ratio: 4 / 5; border-radius: 16px; overflow: hidden;
+    background: var(--card); border: 1px solid rgba(255,255,255,.07); }
+  .clip video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
+  .clip.ready video { opacity: 1; }
+  .clip.ready:hover video { transform: scale(1.06); }
+  .clip.empty { background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.035) 50%, transparent 70%) 0 0 / 250% 100%,
+    radial-gradient(circle at 50% 45%, rgba(215,38,61,.09), transparent 70%), var(--card); animation: shimmer 2.6s linear infinite; }
+  .clip.empty::before { content: ""; position: absolute; inset: 8px; border: 1.5px dashed rgba(255,255,255,.1); border-radius: 11px; }
+  .clip.empty i { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.16); }
+  .clip.empty i::after { content: ""; position: absolute; left: 15px; top: 11px; border-left: 12px solid rgba(255,255,255,.35); border-top: 8px solid transparent; border-bottom: 8px solid transparent; }
+  @keyframes shimmer { to { background-position: -250% 0, 0 0, 0 0; } }
+  @media (max-width: 640px) {
+    .past { padding-top: 24px; }
+    .reels { gap: 10px; }
+    .reel { --gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reel { overflow-x: auto; }
+    .reel-track { animation: none; }
+    .reel-dup { display: none; }
+    .clip.empty { animation: none; }
+  }
+
+  /* "Club" in the hero: same block letters as FIGHT, solid oxblood, no glow */
+  h1 em {
+    font-family: var(--display); font-style: normal; font-weight: var(--display-w); text-transform: uppercase; letter-spacing: .01em;
+    background: none; color: #6e0a0f; -webkit-text-fill-color: #6e0a0f; -webkit-text-stroke: 0; padding-right: 0; filter: none;
+    text-shadow: none;
+  }
 </style>
 </head>
 <body>
 
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#" aria-label="Brutal Fight Club home">
-      <div class="logo"><span>BFC</span></div>
-      <div class="brand-name">Brutal Fight Club<small>WORKSHOP BOOKINGS</small></div>
-    </a>
-    <nav class="top-links">
-      <a class="chip-link hide-sm" id="mainSiteLink" href="https://www.brutalfightclub.com/" target="_blank" rel="noopener">Main website ↗</a>
-      <a class="chip-link" id="helpTop" href="#" target="_blank" rel="noopener">Need help?</a>
-    </nav>
-  </div>
-</header>
 
-<section class="hero">
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<section class="hero" id="hero">
   <div class="wrap">
     <div>
-      <span class="eyebrow">Boxing Basics Workshop · Bookings open</span>
-      <h1>Learn to box<br />in 2 hours. <em>Just ₹299.</em></h1>
-      <p class="lead">A beginner-friendly, coach-led workshop: stance, footwork, the four core punches, defence and pad work. Pick a slot, pay online and get your confirmation on WhatsApp.</p>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><b>₹299</b><span>Per person</span></div>
-      <div class="stat"><b>2 hrs</b><span>Hands-on</span></div>
-      <div class="stat"><b>16</b><span>Max per batch</span></div>
+      <span class="eyebrow intro" style="--i:0">Boxing Basics Workshop</span>
+      <h1 aria-label="Fight Club"><span class="line" aria-hidden="true"><span style="--i:1">Fight <em>Club</em></span></span></h1>
+      <p class="season intro" style="--i:2">Season 1 <i aria-hidden="true"></i> Series 3</p>
+      <p class="powered intro" style="--i:3">Powered by <b>Purvik Munugapati</b></p>
+      <p class="offer intro" style="--i:4" aria-label="Was ₹500, now ₹0. This time it's on us."><s>₹500</s> <b id="heroZero">₹0</b> <span>This time it's on us</span></p>
+      <a class="btn btn-primary hero-cta intro" style="--i:5" href="#stepper">Book your spot</a>
+      <p class="hero-meta intro" style="--i:6">Sundays · 8:00 AM · Limited slots</p>
     </div>
   </div>
 </section>
+
+<section class="past" id="past" aria-labelledby="pastTitle"></section>
 
 <main>
   <div class="wrap">
@@ -467,23 +721,24 @@
 
 <footer>
   <div class="wrap">
-    <span>© <span id="yr"></span> Brutal Fight Club. All rights reserved.</span>
-    <span>Payments secured by Razorpay</span>
+    <span>© <span id="yr"></span> Fight Club. All rights reserved.</span>
+    <span>Powered by <b>Purvik Munugapati</b></span>
   </div>
 </footer>
 
 <script>
 /* =====================================================================
    CONFIG — edit everything about the workshops here.
-   (Placeholder content: replace with real BFC details.)
+   (Placeholder content: replace with real Fight Club details.)
    ===================================================================== */
 const CONFIG = {
-  clubName: "Brutal Fight Club",
+  clubName: "Fight Club",
+  poweredBy: "Purvik Munugapati",
   currency: "₹",
   locale: "en-IN",
-  whatsappSupport: "919999999999",          // BFC support WhatsApp number (country code, no +)
+  whatsappSupport: "919999999999",          // Fight Club support WhatsApp number (country code, no +)
   venue: {
-    name: "BFC Main Gym",
+    name: "Brutal Fight Club",
     address: "Update venue address in CONFIG",
     mapsUrl: "https://maps.google.com/?q=Brutal+Fight+Club",
   },
@@ -495,6 +750,13 @@ const CONFIG = {
     apiBase: "",                            // same origin; set e.g. "https://bfc-booking.vercel.app" if the page is hosted elsewhere
   },
   maxTicketsPerBooking: 4,
+  // Previous series: each folder holds numbered clips (1.mp4, 2.mp4, …). The page finds them itself,
+  // counting up from 1 until a number is missing. Series 1 drifts right, Series 2 drifts left.
+  maxClipsPerSeries: 30,
+  previousSeries: [
+    { name: "Series 1", folder: "videos/series-1", direction: "right" },
+    { name: "Series 2", folder: "videos/series-2", direction: "left" },
+  ],
   coupons: {                                // code: percent off
     FIRSTPUNCH: 10,
     BFCSQUAD: 15,
@@ -505,33 +767,23 @@ const CONFIG = {
       title: "Boxing Basics Workshop",
       tag: "Beginner friendly",
       art: "linear-gradient(135deg, #7f1d1d 0%, #1a0a0b 70%)",
-      desc: "A hands-on 2-hour session that takes you from never having thrown a punch to hitting pads with a coach.",
-      duration: "2 hrs",
+      desc: "A coach-led session for complete beginners. No experience needed.",
+      duration: "2 hrs",                    // used only for the calendar event length; not shown on the page
       level: "All levels",
-      price: 299,
-      capacity: 16,
+      price: 0,                             // 0 = free: no payment step, booking is confirmed directly
+      mrp: 500,                             // usual price, shown struck through
+      capacity: 100,                        // internal only, never shown; the page just says "Limited slots"
       // weekday (0=Sun … 6=Sat) → start times (24h)
-      schedule: { 6: ["07:00", "10:00", "17:00"], 0: ["07:00", "10:00", "17:00"], 3: ["18:30"] },
+      schedule: { 0: ["08:00"] },               // Sundays, 8:00 AM only
       learn: [
-        ["Stance & guard", "Set up a balanced fighting stance and keep your guard up to protect yourself."],
-        ["Footwork", "Move in, out and around your opponent without losing balance."],
-        ["The 4 core punches", "Jab, cross, hook and uppercut, with correct form so you hit hard and safely."],
-        ["Combinations", "Link punches into real combos: 1-2, 1-2-3 and jab-cross-hook-cross."],
-        ["Defence basics", "Slip, block and roll to avoid getting hit, then counter."],
-        ["Pad work with a coach", "Put it all together on the pads and feel your power and timing click."],
-        ["Hand wrapping", "Wrap your hands the right way to protect your wrists and knuckles."],
-        ["Fighter conditioning", "Skipping, shadow-boxing rounds and core work boxers use to stay sharp."],
+        ["Warm-up & stretching", "Loosen up and get your body ready."],
+        ["Boxing basics", "Stance, footwork and the four core punches."],
+        ["Fighter workout", "Pads, bag work and conditioning."],
+        ["Challenging games", "Reaction drills and partner challenges."],
+        ["Sparring", "Light and coach-supervised. Only if you want to."],
+        ["Cool-down", "Stretch out and recover."],
       ],
-      agenda: [
-        ["15 min", "Warm-up & hand wrapping"],
-        ["20 min", "Stance, guard & footwork drills"],
-        ["30 min", "Punch technique: jab, cross, hook, uppercut"],
-        ["20 min", "Defence: slips, blocks & rolls"],
-        ["25 min", "Combinations & pad work with the coach"],
-        ["10 min", "Finisher round & cool-down"],
-      ],
-      included: ["Coach-led session", "Gloves & hand wraps", "Small batch, max 16", "No experience needed"],
-      bring: ["Comfortable workout clothes", "Water bottle", "Small towel", "Indoor sports shoes"],
+      bring: ["Comfortable workout clothes", "Water bottle", "Small towel", "Indoor sports shoes", "Mouthguard, if you want to spar"],
     },
   ],
 };
@@ -541,6 +793,9 @@ const CONFIG = {
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const money = n => CONFIG.currency + Math.round(n).toLocaleString(CONFIG.locale);
+const priceText = n => (n === 0 ? "FREE" : money(n));
+const wasHtml = w => (w.mrp && w.mrp > w.price ? `<s class="was">${money(w.mrp)}</s>` : "");
+const isFree = () => pricing().total === 0;
 const pad = n => String(n).padStart(2, "0");
 const isoDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 const parseISO = s => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
@@ -558,8 +813,7 @@ const BOOKED_KEY = "bfc_booked_v1";
 const booked = JSON.parse(localStorage.getItem(BOOKED_KEY) || "{}");
 function seatsLeft(w, date, time) {
   const key = `${w.id}|${date}|${time}`;
-  const base = hash(key) % (w.capacity + 3);          // some slots end up sold out
-  const taken = Math.min(w.capacity, base + (booked[key] || 0));
+  const taken = Math.min(w.capacity, booked[key] || 0);  // real seat counts need a database; until then only this browser's bookings count
   return w.capacity - taken;
 }
 function slotsFor(w, date) {
@@ -587,11 +841,11 @@ function availableDates(w) {
 }
 
 /* ---------- State ---------- */
-const STEPS = ["Workshop", "Date & time", "Details", "Payment"];
+const STEPS = ["Workshop", "Date & time", "Details", CONFIG.workshops.every(w => w.price === 0) ? "Confirm" : "Payment"];
 const state = {
   step: 0,
   workshopId: CONFIG.workshops[0].id, date: null, time: null, qty: 1,
-  name: "", phone: "", email: "", level: "Beginner", notes: "", waOptIn: true, waiver: false,
+  name: "", phone: "", email: "", level: "Beginner", notes: "", waOptIn: false, waiver: false,
   coupon: null,
   booking: null,
 };
@@ -632,36 +886,20 @@ function stepWorkshop() {
   return `
   <div class="step">
     <div class="about-head">
-      <div>
-        <span class="tag-pill">${esc(w.tag)}</span>
-        <h2>${esc(w.title)}</h2>
-        <p class="sub">${esc(w.desc)}</p>
-      </div>
-      <div class="price-tag"><b>${money(w.price)}</b><small>per person</small></div>
-    </div>
-    <div class="facts">
-      <div><b>${esc(w.duration)}</b><span>Hands-on training</span></div>
-      <div><b>${w.capacity}</b><span>Max per batch</span></div>
-      <div><b>0</b><span>Experience needed</span></div>
+      <h2>${esc(w.title)}</h2>
+      <p class="sub">${esc(w.desc)}</p>
     </div>
 
-    <h3 class="sec">What you'll learn</h3>
-    <div class="learn">
-      ${w.learn.map(([t, d], i) => `<div class="learn-item"><span class="num">${i + 1}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></div>`).join("")}
-    </div>
-
-    <h3 class="sec">How the 2 hours run</h3>
-    <ol class="agenda">
-      ${w.agenda.map(([t, d]) => `<li><span class="when">${esc(t)}</span><span>${esc(d)}</span></li>`).join("")}
+    <h3 class="sec">What you'll do</h3>
+    <ol class="acts" id="acts">
+      ${w.learn.map(([t, d], i) => `<li class="act"><span class="num">${pad(i + 1)}</span><div><b>${esc(t)}</b><p>${esc(d)}</p></div></li>`).join("")}
     </ol>
 
-    <div class="two">
-      <div class="box"><h3 class="sec">Included</h3><ul class="ticks">${w.included.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-      <div class="box"><h3 class="sec">What to bring</h3><ul class="ticks bring">${w.bring.map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>
-    </div>
+    <h3 class="sec">Bring</h3>
+    <p class="bring-line">${w.bring.map(esc).join('<i aria-hidden="true"></i>')}</p>
 
     <div class="actions">
-      <span class="muted">${money(w.price)} per person · pay online to confirm</span>
+      <span class="muted">${w.price === 0 ? `<span class="free">Free</span> this batch · limited slots` : `${money(w.price)} per person`}</span>
       <button type="button" class="btn btn-primary" data-nav="next">Pick a date →</button>
     </div>
   </div>`;
@@ -680,7 +918,7 @@ function stepSlot() {
   return `
   <div class="step">
     <h2>Pick a date &amp; time</h2>
-    <p class="sub">${esc(w.title)} · ${esc(w.duration)} · ${esc(CONFIG.venue.name)}</p>
+    <p class="sub">Sundays only · 8:00 AM · ${esc(CONFIG.venue.name)}</p>
 
     <div class="label-row">
       <h3>Date</h3>
@@ -692,7 +930,7 @@ function stepSlot() {
     <div class="dates" id="dates" role="radiogroup" aria-label="Dates">
       ${dates.map(d => {
         const dis = !d.hasSlots || d.left === 0;
-        const dot = !d.hasSlots ? "" : d.left === 0 ? "none" : d.left / d.cap < .3 ? "low" : "";
+        const dot = !d.hasSlots ? "" : d.left === 0 ? "none" : "";
         return `<button type="button" class="date ${state.date === d.iso ? "selected" : ""}" data-date="${d.iso}" ${dis ? "disabled" : ""} role="radio" aria-checked="${state.date === d.iso}" aria-label="${fmtDateLong(d.iso)}${dis ? (d.hasSlots ? ", sold out" : ", no sessions") : ""}">
           <div class="dow">${d.d.toLocaleDateString(CONFIG.locale, { weekday: "short" })}</div>
           <div class="day">${d.d.getDate()}</div>
@@ -701,21 +939,18 @@ function stepSlot() {
         </button>`;
       }).join("")}
     </div>
-    <div class="legend"><span><i style="background:var(--green)"></i>Available</span><span><i style="background:var(--gold)"></i>Filling fast</span><span><i style="background:var(--dim)"></i>Sold out</span></div>
+
 
     <div class="label-row"><h3>Time slot ${state.date ? "· " + fmtDateShort(state.date) : ""}</h3></div>
     ${!state.date ? `<div class="empty">No sessions available in the next ${CONFIG.bookingWindowDays} days. Check back soon!</div>` :
       slots.length === 0 ? `<div class="empty">No sessions on this day — pick another date.</div>` : `
       <div class="slots" role="radiogroup" aria-label="Time slots">
         ${slots.map(s => {
-          const pct = (s.capacity - s.left) / s.capacity * 100;
-          const cls = s.left === 0 ? "full" : s.left <= 4 ? "low" : "";
-          const label = s.closed ? "Booking closed" : s.left === 0 ? "Sold out" : s.left <= 4 ? `Only ${s.left} left!` : `${s.left} spots left`;
+          const cls = s.left === 0 ? "full" : "low";
+          const label = s.closed ? "Booking closed" : s.left === 0 ? "Sold out" : "Limited slots";
           return `<button type="button" class="slot ${state.time === s.time ? "selected" : ""}" data-time="${s.time}" ${s.left === 0 ? "disabled" : ""} role="radio" aria-checked="${state.time === s.time}">
             <div class="t">${fmtTime(s.time)}</div>
-            <div class="c">${esc(w.duration)} session</div>
-            <div class="bar"><i class="${cls}" style="width:${s.left === 0 ? 100 : Math.max(6, pct)}%"></i></div>
-            <div class="left ${cls}">${label}</div>
+                        <div class="left ${cls}">${label}</div>
           </button>`;
         }).join("")}
       </div>`}
@@ -736,7 +971,7 @@ function stepDetails() {
   return `
   <div class="step">
     <h2>Your details</h2>
-    <p class="sub">We'll send your ticket and reminders to this WhatsApp number.</p>
+    <p class="sub">We'll use these to reach you about your booking.</p>
     <form id="detailsForm" novalidate>
       <div class="grid-2">
         <div class="field">
@@ -745,7 +980,7 @@ function stepDetails() {
           <span class="err" id="e-name"></span>
         </div>
         <div class="field">
-          <label for="f-phone">WhatsApp number</label>
+          <label for="f-phone">Mobile number</label>
           <div class="phone">
             <input class="input cc" value="+91" aria-label="Country code" readonly tabindex="-1" />
             <input class="input" id="f-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="11" placeholder="98765 43210" value="${esc(state.phone)}" />
@@ -769,13 +1004,9 @@ function stepDetails() {
         <label for="f-notes">Injuries or anything the coach should know? <span class="opt">(optional)</span></label>
         <textarea class="input" id="f-notes" name="notes" rows="2" placeholder="e.g. old wrist injury">${esc(state.notes)}</textarea>
       </div>
-      <label class="consent">
-        <input type="checkbox" id="f-wa" ${state.waOptIn ? "checked" : ""} />
-        <span><b style="color:var(--text)">Send my confirmation on WhatsApp.</b> You'll get your e-ticket plus a reminder 24 hours before the workshop.</span>
-      </label>
       <label class="consent waiver">
         <input type="checkbox" id="f-waiver" ${state.waiver ? "checked" : ""} />
-        <span>I'm fit to take part in a physical workshop and agree to BFC's participation waiver and cancellation policy.</span>
+        <span>I'm fit to take part in a physical workshop and agree to Fight Club's participation waiver and cancellation policy.</span>
       </label>
       <span class="err" id="e-waiver"></span>
     </form>
@@ -786,65 +1017,48 @@ function stepDetails() {
 function stepPayment() {
   const p = pricing(), w = ws();
   const demo = CONFIG.payments.mode === "demo";
+  const free = p.total === 0;
   const row = (k, v) => `<div class="rv-row"><span>${k}</span><b>${v}</b></div>`;
   return `
   <div class="step">
-    <h2>Review &amp; pay</h2>
-    <p class="sub">Check your booking, then pay securely to lock in your spot.</p>
+    <h2>${free ? "Review &amp; confirm" : "Review &amp; pay"}</h2>
+    <p class="sub">${free ? "Check your booking, then confirm to lock in your free spot." : "Check your booking, then pay securely to lock in your spot."}</p>
     <div class="review">
       ${row("Workshop", esc(w.title))}
       ${row("Date", fmtDateLong(state.date))}
-      ${row("Time", `${fmtTime(state.time)} · ${esc(w.duration)}`)}
+      ${row("Time", fmtTime(state.time))}
       ${row("Name", esc(state.name.trim()))}
-      ${row("WhatsApp", "+91 " + esc(state.phone))}
-      ${row("Tickets", `${state.qty} × ${money(w.price)}`)}
+      ${row("Mobile", "+91 " + esc(state.phone))}
+      ${row("Tickets", `${state.qty} × ${w.price === 0 ? `${wasHtml(w)} <span class="free">FREE</span>` : money(w.price)}`)}
       ${p.disc ? row(`Coupon ${esc(state.coupon)}`, "−" + money(p.disc)) : ""}
-      <div class="rv-row rv-total"><span>Total to pay</span><b>${money(p.total)}</b></div>
+      <div class="rv-row rv-total"><span>Total to pay</span><b class="${free ? "free" : ""}">${priceText(p.total)}</b></div>
     </div>
-    <div class="methods"><span>UPI</span><span>Cards</span><span>Netbanking</span><span>Wallets</span></div>
-    ${demo ? `<div class="demo-note"><span>⚠️</span><span><b>Demo mode:</b> no money is charged and the payment is simulated. On the live site this button opens Razorpay.</span></div>` : ""}
+    ${free ? "" : `<div class="methods"><span>UPI</span><span>Cards</span><span>Netbanking</span><span>Wallets</span></div>`}
+    ${demo && !free ? `<div class="demo-note"><span>⚠️</span><span><b>Demo mode:</b> no money is charged and the payment is simulated. On the live site this button opens Razorpay.</span></div>` : ""}
     <div class="pay-err" id="payErr" role="alert"></div>
     <div class="actions keep">
       <button type="button" class="btn btn-ghost" data-nav="back">← Back</button>
-      <button type="button" class="btn btn-primary" id="payBtn">🔒 Pay ${money(p.total)}</button>
+      <button type="button" class="btn btn-primary" id="payBtn">${payLabel(true)}</button>
     </div>
-    <div class="secure">🔒 Payments are processed securely by Razorpay. We never see your card details or UPI PIN.</div>
+    <div class="secure">${free ? "🎟 No payment needed. Your spot is confirmed instantly." : "🔒 Payments are processed securely by Razorpay. We never see your card details or UPI PIN."}</div>
   </div>`;
-}
-
-function waMessage(b) {
-  return `🥊 *Booking Confirmed — ${CONFIG.clubName}*
-
-Hi ${b.name.split(" ")[0]}, you're in!
-
-*${b.workshop}*
-📅 ${fmtDateLong(b.date)}
-⏰ ${fmtTime(b.time)} (${b.duration})
-📍 ${CONFIG.venue.name}, ${CONFIG.venue.address}
-🎟 ${b.qty} ticket${b.qty > 1 ? "s" : ""} · Paid ${money(b.total)}
-🆔 Booking ID: ${b.id}
-
-Please arrive 15 mins early. Gloves & wraps provided — bring water and a towel.
-
-See you in the ring! 💪`;
 }
 
 function stepConfirm() {
   const b = state.booking;
-  const now = new Date();
   return `
   <div class="step confirm">
     <div class="success-head">
       <div class="tick">${checkSvg}</div>
       <div>
         <h2>You're booked, ${esc(b.name.split(" ")[0])}!</h2>
-        <p>Payment of ${money(b.total)} received. ${b.waOptIn ? `Confirmation sent to WhatsApp <b style="color:var(--text)">+91 ${esc(b.phoneFmt)}</b>.` : "Your e-ticket is below."}</p>
+        <p>${b.total === 0 ? "Your free spot is confirmed." : `Payment of ${money(b.total)} received.`} Your e-ticket is below.</p>
       </div>
     </div>
 
     <div>
       <div class="ticket" id="ticket">
-        <div class="ticket-top"><span class="tn">BFC · E-Ticket</span><span class="tid">${b.id}</span></div>
+        <div class="ticket-top"><span class="tn">Fight Club · E-Ticket</span><span class="tid">${b.id}</span></div>
         <div class="ticket-mid">
           <div class="full"><div class="k">Workshop</div><div class="v big">${esc(b.workshop)}</div></div>
           <div><div class="k">Date</div><div class="v">${fmtDateShort(b.date)}</div></div>
@@ -856,27 +1070,13 @@ function stepConfirm() {
         <div class="perf"></div>
         <div class="ticket-bot">
           <canvas id="qr" width="29" height="29" aria-label="Ticket QR code"></canvas>
-          <p>Show this code at the front desk.<br /><b>Arrive 15 min early.</b><br />Paid ${money(b.total)} via ${esc(b.method)}${b.paymentId ? `<br /><small style="color:#777">Payment ID: ${esc(b.paymentId)}</small>` : ""}</p>
+          <p>Show this code at the front desk.<br /><b>Arrive 15 min early.</b><br />${b.total === 0 ? "FREE entry" : `Paid ${money(b.total)} via ${esc(b.method)}`}${b.paymentId ? `<br /><small style="color:#777">Payment ID: ${esc(b.paymentId)}</small>` : ""}</p>
         </div>
       </div>
     </div>
 
-    <div>
-      <div class="phone-mock" aria-label="WhatsApp message preview">
-        <div class="wa-head">
-          <div class="av">BFC</div>
-          <div><b>${CONFIG.clubName} <span style="color:#25d366">✔</span></b><small>Business account</small></div>
-        </div>
-        <div class="wa-body">
-          <div class="wa-day"><span>Today</span></div>
-          <div class="bubble">${esc(waMessage(b)).replace(/\*(.+?)\*/g, "<b>$1</b>")}<span class="time">${now.toLocaleTimeString(CONFIG.locale, { hour: "numeric", minute: "2-digit" })} <span class="ticks">✓✓</span></span></div>
-        </div>
-      </div>
-      <p class="wa-cap">📲 Preview of the automated WhatsApp message (sending will be connected via WhatsApp Business API).</p>
-    </div>
 
     <div class="confirm-actions">
-      <a class="btn btn-wa" id="waSelf" target="_blank" rel="noopener">Save ticket to my WhatsApp</a>
       <button type="button" class="btn btn-ghost" id="icsBtn">📅 Add to calendar</button>
       <a class="btn btn-ghost" href="${CONFIG.venue.mapsUrl}" target="_blank" rel="noopener">📍 Directions</a>
       <button type="button" class="btn btn-ghost" id="againBtn">Book another</button>
@@ -893,61 +1093,24 @@ function actions(showBack) {
 
 /* ---------- Render: summary ---------- */
 function renderSummary() {
-  const el = $("#summary");
-  if (state.step > 3) { el.innerHTML = summaryHelp(); return; }
-  const w = ws();
-  const p = pricing();
-  const row = (ic, k, v) => `<div class="sum-row"><div class="ic">${ic}</div><div><div class="k">${k}</div><div class="v ${v ? "" : "placeholder"}">${v || "Not selected"}</div></div></div>`;
-  el.innerHTML = `
-    <div class="sum-card">
-      <div class="sum-head"><h3>Your booking</h3></div>
-      <div class="sum-body">
-        ${row("🥊", "Workshop", w && esc(w.title))}
-        ${row("📅", "Date", state.date && state.workshopId && state.step >= 1 ? fmtDateLong(state.date) : "")}
-        ${row("⏰", "Time", state.time ? `${fmtTime(state.time)} · ${esc(w.duration)}` : "")}
-        ${row("📍", "Venue", esc(CONFIG.venue.name))}
-        ${w ? `
-        <div class="coupon">
-          <input class="input" id="couponIn" placeholder="Coupon code" value="${state.coupon || ""}" aria-label="Coupon code" />
-          <button type="button" class="btn btn-ghost" id="couponBtn">${state.coupon ? "Remove" : "Apply"}</button>
-        </div>
-        <div class="coupon-msg" id="couponMsg">${state.coupon ? `<span class="ok" style="color:var(--green)">✓ ${state.coupon} applied — ${CONFIG.coupons[state.coupon]}% off</span>` : ""}</div>
-        <div class="totals">
-          <div><span>${money(w.price)} × ${state.qty} ticket${state.qty > 1 ? "s" : ""}</span><span>${money(p.sub)}</span></div>
-          ${p.disc ? `<div class="disc"><span>Coupon (${p.pct}%)</span><span>−${money(p.disc)}</span></div>` : ""}
-          <div><span>Booking fee</span><span>${money(0)}</span></div>
-          <div class="grand"><span>Total</span><span>${money(p.total)}</span></div>
-        </div>` : ""}
-      </div>
-      <div class="sum-foot">
-        <div>✓ Free reschedule up to 24 hrs before</div>
-        <div>✓ Instant confirmation on WhatsApp</div>
-      </div>
-    </div>
-    ${summaryHelp()}`;
-  const ci = $("#couponIn"), cb = $("#couponBtn");
-  if (cb) cb.onclick = () => {
-    if (state.coupon) { state.coupon = null; renderSummary(); updateMbar(); return; }
-    const code = ci.value.trim().toUpperCase();
-    if (CONFIG.coupons[code]) { state.coupon = code; renderSummary(); updateMbar(); refreshPayBtn(); toast(`🎉 ${code} applied`); }
-    else { $("#couponMsg").innerHTML = `<span style="color:var(--red-2)">That code isn't valid</span>`; }
-  };
-  if (ci) ci.onkeydown = e => { if (e.key === "Enter") cb.click(); };
+  $("#summary").innerHTML = summaryHelp();
 }
+
 function summaryHelp() {
-  return `<div class="help"><span style="font-size:22px">💬</span><div>Questions about a workshop?<br /><a href="https://wa.me/${CONFIG.whatsappSupport}?text=${encodeURIComponent("Hi BFC, I have a question about a workshop booking.")}" target="_blank" rel="noopener">Chat with us on WhatsApp →</a></div></div>`;
+  return `<p class="help">Questions? <a href="https://wa.me/${CONFIG.whatsappSupport}?text=${encodeURIComponent("Hi Fight Club, I have a question about the workshop.")}" target="_blank" rel="noopener">Message us on WhatsApp</a></p>`;
 }
-function refreshPayBtn() { const b = $("#payBtn"); if (b) b.textContent = `🔒 Pay ${money(pricing().total)}`; }
+function payLabel(main) { return isFree() ? (main ? "🎟 Book my free spot" : "Book free spot") : (main ? `🔒 Pay ${money(pricing().total)}` : `Pay ${money(pricing().total)}`); }
+function refreshPayBtn() { const b = $("#payBtn"); if (b) b.textContent = payLabel(true); }
 
 /* ---------- Mobile bar ---------- */
 function updateMbar() {
   const bar = $("#mbar");
   if (state.step > 3) { bar.style.display = "none"; return; }
   bar.style.display = "";
-  $("#mbarTotal").textContent = money(pricing().total);
+  $("#mbarTotal").textContent = priceText(pricing().total);
   $("#mbarLabel").textContent = state.workshopId ? `${ws().title}${state.qty > 1 ? " · " + state.qty + " tickets" : ""}` : "Select a workshop";
   const btn = $("#mbarBtn");
-  if (state.step === 3) { btn.textContent = `Pay ${money(pricing().total)}`; btn.disabled = false; }
+  if (state.step === 3) { btn.textContent = payLabel(false); btn.disabled = false; }
   else { btn.textContent = "Continue →"; btn.disabled = !canContinue(); }
 }
 
@@ -959,6 +1122,8 @@ function render(scroll = true) {
   renderSummary();
   updateMbar();
   bind();
+  if (state.step !== revealedStep) { revealedStep = state.step; reveal(panel); }
+  updateActs();
   if (scroll && window.scrollY > $("#stepper").offsetTop - 80) {
     $("#stepper").scrollIntoView({ behavior: "smooth", block: "start" });
   }
@@ -1026,7 +1191,6 @@ function bind() {
       state.email = $("#f-email").value.trim();
       state.notes = $("#f-notes").value;
       state.level = (form.querySelector('input[name="level"]:checked') || {}).value || state.level;
-      state.waOptIn = $("#f-wa").checked;
       state.waiver = $("#f-waiver").checked;
       const ok = canContinue();
       $$('[data-nav="next"]').forEach(b => b.disabled = false);  // allow click to surface errors
@@ -1053,7 +1217,6 @@ function bind() {
   if (state.step === 4) {
     drawQR($("#qr"), state.booking.id);
     const b = state.booking;
-    $("#waSelf").href = `https://wa.me/91${b.phone}?text=${encodeURIComponent(waMessage(b))}`;
     $("#icsBtn").onclick = () => downloadICS(b);
     $("#againBtn").onclick = () => {
       Object.assign(state, { step: 0, workshopId: CONFIG.workshops[0].id, date: null, time: null, qty: 1, coupon: null, booking: null, waiver: false });
@@ -1075,7 +1238,7 @@ function setPaying(on, label) {
   for (const b of [$("#payBtn"), $("#mbarBtn")]) {
     if (!b) continue;
     b.disabled = on;
-    b.textContent = on ? (label || "Opening payment…") : (b.id === "payBtn" ? `🔒 Pay ${money(pricing().total)}` : `Pay ${money(pricing().total)}`);
+    b.textContent = on ? (label || "Opening payment…") : payLabel(b.id === "payBtn");
   }
 }
 function overlay(title, sub) {
@@ -1112,13 +1275,32 @@ async function pay() {
   if (!slot || slot.left < state.qty) { toast("Sorry — that slot just filled up. Pick another time."); state.step = 1; state.time = null; render(); return; }
   $("#payErr") && ($("#payErr").textContent = "");
 
+  if (p.total === 0) {
+    setPaying(true, "Booking…");
+    overlay("Reserving your spot…", "No payment needed");
+    try {
+      const r = CONFIG.payments.mode === "demo"
+        ? (await new Promise(ok => setTimeout(ok, 1200)), { bookingId: "FC-" + Date.now().toString(36).slice(-6).toUpperCase() })
+        : await api("/api/create-order", {
+            workshopId: w.id, date: state.date, time: state.time, qty: state.qty, coupon: null,
+            name: state.name.trim(), phone: state.phone.replace(/\D/g, ""), email: state.email, level: state.level, notes: state.notes, waOptIn: state.waOptIn,
+          });
+      overlay(null); setPaying(false);
+      finalize({ id: r.bookingId, total: 0, method: "Free" });
+    } catch (e) {
+      overlay(null); setPaying(false);
+      payError(e.message || "Couldn't book your spot. Please try again.");
+    }
+    return;
+  }
+
   if (CONFIG.payments.mode === "demo") {
     setPaying(true, "Processing…");
     overlay("Processing payment…", "Demo mode: no money is charged");
     setTimeout(() => overlay("Payment successful ✓", "Reserving your spot…"), 1400);
     setTimeout(() => {
       overlay(null); setPaying(false);
-      finalize({ id: "BFC-" + Date.now().toString(36).slice(-6).toUpperCase(), total: p.total, method: "Demo" });
+      finalize({ id: "FC-" + Date.now().toString(36).slice(-6).toUpperCase(), total: p.total, method: "Demo" });
     }, 2600);
     return;
   }
@@ -1190,12 +1372,12 @@ function downloadICS(b) {
   const end = new Date(start.getTime() + mins * 60000);
   const f = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
   const ics = [
-    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//BFC//Bookings//EN", "BEGIN:VEVENT",
+    "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Fight Club//Bookings//EN", "BEGIN:VEVENT",
     `UID:${b.id}@bfc`, `DTSTAMP:${f(new Date())}`, `DTSTART:${f(start)}`, `DTEND:${f(end)}`,
     `SUMMARY:${b.workshop} — ${CONFIG.clubName}`,
     `LOCATION:${CONFIG.venue.name}\\, ${CONFIG.venue.address}`,
     `DESCRIPTION:Booking ID ${b.id} · ${b.qty} ticket(s). Arrive 15 minutes early.`,
-    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:BFC workshop in 2 hours", "END:VALARM",
+    "BEGIN:VALARM", "TRIGGER:-PT2H", "ACTION:DISPLAY", "DESCRIPTION:Fight Club workshop in 2 hours", "END:VALARM",
     "END:VEVENT", "END:VCALENDAR",
   ].join("\r\n");
   const a = document.createElement("a");
@@ -1223,13 +1405,159 @@ function drawQR(canvas, text) {
 let tt;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("show"), 2600); }
 
+/* ---------- Motion: scroll reveals, progress, parallax ---------- */
+const reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+let revealedStep = null;
+const io = !reduceMotion && "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => entries.forEach(e => {
+      // reveal on entry, and also anything the visitor jumped past (e.g. via a link)
+      if (!e.isIntersecting && e.boundingClientRect.top > 0) return;
+      const el = e.target;
+      io.unobserve(el);
+      el.classList.add("in");
+      // hand transitions back to the element's own styles once it has landed
+      setTimeout(() => { el.classList.remove("rv", "in"); el.style.removeProperty("--d"); }, 1300 + (parseInt(el.style.getPropertyValue("--d")) || 0));
+    }), { threshold: 0.12, rootMargin: "0px 0px -6% 0px" })
+  : null;
+const REVEAL = ".past-label, .past h2, .reel, .about-head, .facts > div, h3.sec, .learn-item, .agenda li, .box, .sum-card, .help, .dates, .sunday-note, .slot, .qty-row, .review, .field, .consent, .ticket, .confirm-actions";
+function reveal(root) {
+  if (!io || !root) return;
+  const count = new Map();
+  root.querySelectorAll(REVEAL).forEach(el => {
+    if (el.parentElement.closest(".rv")) return;   // its container already animates in
+    const i = count.get(el.parentElement) || 0;
+    count.set(el.parentElement, i + 1);
+    el.style.setProperty("--d", Math.min(i, 8) * 80 + "ms");
+    el.classList.add("rv");
+    io.observe(el);
+  });
+}
+
+// Activities timeline: the rail fills and each activity lights up as it crosses
+// a line 62% down the screen; the one nearest that line is "current".
+function updateActs() {
+  const list = document.getElementById("acts");
+  if (!list) return;
+  const items = [...list.querySelectorAll(".act")];
+  if (reduceMotion) { items.forEach(el => el.classList.add("on")); list.style.setProperty("--fill", 1); return; }
+  const line = innerHeight * 0.62;
+  const r = list.getBoundingClientRect();
+  list.style.setProperty("--fill", Math.min(1, Math.max(0, (line - r.top) / r.height)).toFixed(3));
+  let current = null;
+  items.forEach(el => {
+    const b = el.getBoundingClientRect();
+    const on = b.top + b.height * 0.4 < line;
+    el.classList.toggle("on", on);
+    if (on) current = el;
+  });
+  items.forEach(el => el.classList.toggle("current", el === current));
+}
+
+function startMotion() {
+  // ₹500 → current price countdown in the hero (follows the workshop price in CONFIG)
+  const z = $("#heroZero");
+  const target = CONFIG.workshops[0].price, from = CONFIG.workshops[0].mrp || 500;
+  if (z) {
+    z.textContent = money(target);
+    z.closest(".offer").setAttribute("aria-label", `Was ${money(from)}, now ${money(target)}. This time it's on us.`);
+  }
+  if (z && !reduceMotion) {
+    const t0 = performance.now() + 650, dur = 1100;
+    const tick = now => {
+      const k = Math.min(1, Math.max(0, (now - t0) / dur));
+      const eased = 1 - Math.pow(1 - k, 3);
+      z.textContent = money(Math.round(target + (from - target) * (1 - eased)));
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    z.textContent = money(from);
+    requestAnimationFrame(tick);
+  }
+  if (reduceMotion) return;
+
+  const bar = $("#progress"), hero = $("#hero");
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+      bar.style.setProperty("--p", max > 0 ? (y / max).toFixed(4) : 0);
+      if (y < innerHeight * 1.2) hero.style.setProperty("--sy", y.toFixed(1));
+      updateActs();
+      ticking = false;
+    });
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+}
+
+/* ---------- Previous series: two drifting rows of looping clips ---------- */
+async function findClips(folder, max) {
+  const found = [];
+  for (let i = 1; i <= max; i++) {
+    const src = `${folder}/${i}.mp4`;
+    try {
+      const r = await fetch(src, { method: "HEAD", cache: "no-store" });
+      if (!r.ok) break;
+      found.push(src);
+    } catch (_) { break; }
+  }
+  return found;
+}
+
+function reelHtml(row) {
+  const base = row.clips;
+  let items = [...base];
+  while (items.length < 8) items = items.concat(base);                // enough tiles to fill wide screens
+  const tile = src => src
+    ? `<figure class="clip"><video src="${esc(src)}" muted loop playsinline preload="none"></video></figure>`
+    : `<figure class="clip empty"><i></i></figure>`;
+  const set = items.map(tile).join("");
+  const dir = row.direction === "right" ? "right" : "left";
+  return `<div class="reel reel-${dir}" role="group" aria-label="${esc(row.name)} highlights">
+    <div class="reel-track" style="--dur:${Math.max(28, items.length * 4.5)}s">${set}<span class="reel-dup" aria-hidden="true">${set}</span></div>
+  </div>`;
+}
+
+async function renderPast() {
+  const el = $("#past");
+  const list = CONFIG.previousSeries || [];
+  if (!el || !list.length) { if (el) el.remove(); return; }
+  // a series with no clips yet is left out; with none at all, the whole section is
+  const rows = (await Promise.all(list.map(async sr => ({ ...sr, clips: await findClips(sr.folder, CONFIG.maxClipsPerSeries || 12) }))))
+    .filter(row => row.clips.length);
+  if (!rows.length) { el.remove(); return; }
+  el.innerHTML = `
+  <div class="wrap past-head">
+    <p class="past-label">Previous series</p>
+    <h2 id="pastTitle">Season 1 so far</h2>
+  </div>
+  <div class="reels">${rows.map(reelHtml).join("")}</div>`;
+
+  el.querySelectorAll("video").forEach(v => v.addEventListener("loadeddata", () => v.parentElement.classList.add("ready")));
+  const play = (reel, on) => reel.querySelectorAll("video").forEach(v => {
+    if (on) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
+    else v.pause();
+  });
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    el.querySelectorAll("video").forEach(v => { v.preload = "metadata"; v.load(); });   // still first frames
+  } else {
+    const vio = new IntersectionObserver(es => es.forEach(e => play(e.target, e.isIntersecting)), { rootMargin: "200px 0px" });
+    el.querySelectorAll(".reel").forEach(r => vio.observe(r));
+  }
+  reveal(el);
+}
+
 /* ---------- Init ---------- */
 $("#yr").textContent = new Date().getFullYear();
-$("#helpTop").href = `https://wa.me/${CONFIG.whatsappSupport}`;
 // Deep link support: index.html?workshop=fundamentals jumps straight to slot selection
 const qp = new URLSearchParams(location.search).get("workshop");
 if (qp && CONFIG.workshops.some(w => w.id === qp)) { state.workshopId = qp; state.step = 1; }
 render(false);
+renderPast();
+reveal($("#summary"));
+startMotion();
 </script>
 </body>
 </html>
