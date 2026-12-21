@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Fight Club · Season 1 · Series 3</title>
-<meta name="claude:search" content="A booking page for a beginner boxing workshop, in a dark fight-poster style with red accents. It lists what you learn (stance, footwork, the four core punches, defence, pad work) and the session plan, then lets visitors pick a date and slot, enter details, book a free spot, and get an e-ticket. A class or event ticket checkout." />
-<meta name="description" content="Book the Fight Club Boxing Basics Workshop — free this batch (usually ₹500). Pick a session and book your spot. Powered by Purvik Munugapati." />
+<title>Fight Club · Season 1 · Series 5</title>
+<meta name="claude:search" content="A booking page for a beginner boxing workshop, in a dark fight-poster style with red accents. It lists what you learn (stance, footwork, the four core punches, defence, pad work) and the session plan, then lets visitors pick a date and slot, enter details, pay online with Razorpay, and get an e-ticket. A class or event ticket checkout." />
+<meta name="description" content="Book the Fight Club Boxing Basics Workshop — ₹199 per person this batch (usually ₹500). Pick a session and book your spot. Powered by Purvik Munugapati." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -561,6 +561,8 @@
   .offer s { font-size: 24px; }
   .offer span { font-size: 12px; letter-spacing: .2em; opacity: .7; }
   .hero-cta { padding: 16px 34px; font-size: 15px; }
+  .hero-meta b { color: var(--text); font-weight: 800; }
+  .hero-meta i { font-style: normal; }
   .hero-meta { margin: 18px 0 0; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--dim); }
 
   main .wrap { grid-template-columns: minmax(0, 760px); padding: 40px 0 140px; gap: 40px; }
@@ -627,6 +629,21 @@
   }
 
   /* ---------- Previous series: drifting reels ---------- */
+  .findus { padding: 56px 0 64px; }
+  .findus-head { text-align: center; margin-bottom: 28px; }
+  .findus h2 { margin: 14px 0 0; font-family: var(--display); font-weight: var(--display-w); font-size: clamp(40px, 6vw, 64px); line-height: .95; text-transform: uppercase; letter-spacing: .02em; }
+  .findus-card { display: grid; grid-template-columns: 1.6fr 1fr; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .findus-map { min-height: 320px; background: #1b1b22; }
+  .findus-map iframe { display: block; width: 100%; height: 100%; min-height: 320px; border: 0; filter: grayscale(.25) contrast(1.05); }
+  .findus-info { padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 12px; }
+  .findus-info b { font-size: 20px; }
+  .findus-info address { font-style: normal; color: var(--muted); line-height: 1.6; }
+  .findus-info .btn { align-self: flex-start; margin-top: 8px; text-decoration: none; }
+  @media (max-width: 760px) {
+    .findus-card { grid-template-columns: 1fr; }
+    .findus-map, .findus-map iframe { min-height: 260px; }
+    .findus-info .btn { align-self: stretch; text-align: center; }
+  }
   .past { padding: 40px 0 24px; overflow: hidden; }
   .past-head { text-align: center; margin-bottom: 40px; }
   .past-label { margin: 0; font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
@@ -645,6 +662,8 @@
     background: var(--card); border: 1px solid rgba(255,255,255,.07); }
   .clip video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease, transform 1s cubic-bezier(.2,.7,.2,1); }
   .clip.ready video { opacity: 1; }
+  .clip img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .6s ease; }
+  .clip.ready img { opacity: 1; }
   .clip.ready:hover video { transform: scale(1.06); }
   .clip.empty { background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.035) 50%, transparent 70%) 0 0 / 250% 100%,
     radial-gradient(circle at 50% 45%, rgba(215,38,61,.09), transparent 70%), var(--card); animation: shimmer 2.6s linear infinite; }
@@ -682,11 +701,11 @@
     <div>
       <span class="eyebrow intro" style="--i:0">Boxing Basics Workshop</span>
       <h1 aria-label="Fight Club"><span class="line" aria-hidden="true"><span style="--i:1">Fight <em>Club</em></span></span></h1>
-      <p class="season intro" style="--i:2">Season 1 <i aria-hidden="true"></i> Series 3</p>
+      <p class="season intro" style="--i:2">Season 1 <i aria-hidden="true"></i> Series 5</p>
       <p class="powered intro" style="--i:3">Powered by <b>Purvik Munugapati</b></p>
-      <p class="offer intro" style="--i:4" aria-label="Was ₹500, now ₹0. This time it's on us."><s>₹500</s> <b id="heroZero">₹0</b> <span>This time it's on us</span></p>
+      <p class="offer intro" style="--i:4" aria-label="Was ₹500, now ₹199 per person."><s>₹500</s> <b id="heroZero">₹199</b> <span>per person</span></p>
       <a class="btn btn-primary hero-cta intro" style="--i:5" href="#stepper">Book your spot</a>
-      <p class="hero-meta intro" style="--i:6">Sundays · 8:00 AM · Limited slots</p>
+      <p class="hero-meta intro" style="--i:6" id="heroMeta">Sundays · 8:00 AM · Limited slots</p>
     </div>
   </div>
 </section>
@@ -705,7 +724,7 @@
 </main>
 
 <div class="mbar" id="mbar">
-  <div class="t"><small id="mbarLabel">Total</small><b id="mbarTotal">₹0</b></div>
+  <div class="t"><small id="mbarLabel">Total</small><b id="mbarTotal">₹199</b></div>
   <button class="btn btn-primary" id="mbarBtn">Continue →</button>
 </div>
 
@@ -718,6 +737,25 @@
 </div>
 
 <div class="toast" id="toast" role="status"></div>
+
+<section class="findus" id="findus" aria-labelledby="findusTitle">
+  <div class="wrap">
+    <div class="findus-head">
+      <p class="past-label">The venue</p>
+      <h2 id="findusTitle">Find us</h2>
+    </div>
+    <div class="findus-card">
+      <div class="findus-map">
+        <iframe id="venueMap" title="Map showing the venue location" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
+      <div class="findus-info">
+        <b id="venueName"></b>
+        <address id="venueAddress"></address>
+        <a class="btn btn-primary" id="venueMapsBtn" target="_blank" rel="noopener">📍 Open in Google Maps</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 <footer>
   <div class="wrap">
@@ -739,8 +777,10 @@ const CONFIG = {
   whatsappSupport: "919999999999",          // Fight Club support WhatsApp number (country code, no +)
   venue: {
     name: "Brutal Fight Club",
-    address: "Update venue address in CONFIG",
-    mapsUrl: "https://maps.google.com/?q=Brutal+Fight+Club",
+    address: "23-107/4 NH65, Saroornagar, Sri Sai Shivani Complex, Kamala Nagar, Hyderabad, Telangana 500035",
+    // searched by name so Google opens the gym's own listing (reviews, photos), same as brutalfightclub.com/contact
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Brutal Fight Club, Sri Sai Shivani Complex, Kamala Nagar, Hyderabad"),
+    embedUrl: "https://maps.google.com/maps?q=" + encodeURIComponent("Brutal Fight Club, Sri Sai Shivani Complex, Kamala Nagar, Hyderabad") + "&z=16&output=embed",
   },
   bookingWindowDays: 21,                    // how far ahead people can book
   payments: {
@@ -750,12 +790,13 @@ const CONFIG = {
     apiBase: "",                            // same origin; set e.g. "https://bfc-booking.vercel.app" if the page is hosted elsewhere
   },
   maxTicketsPerBooking: 4,
-  // Previous series: each folder holds numbered clips (1.mp4, 2.mp4, …). The page finds them itself,
-  // counting up from 1 until a number is missing. Series 1 drifts right, Series 2 drifts left.
+  // Previous series: each folder holds numbered clips and photos (1.mp4, 2.jpg, 3.mp4, …). The page finds them
+  // itself, counting up from 1 until a number is missing. Rows alternate drifting right and left.
   maxClipsPerSeries: 30,
   previousSeries: [
     { name: "Series 1", folder: "videos/series-1", direction: "right" },
     { name: "Series 2", folder: "videos/series-2", direction: "left" },
+    { name: "Series 3 & 4", folder: "videos/series-3-4", direction: "right" },
   ],
   coupons: {                                // code: percent off
     FIRSTPUNCH: 10,
@@ -770,7 +811,7 @@ const CONFIG = {
       desc: "A coach-led session for complete beginners. No experience needed.",
       duration: "2 hrs",                    // used only for the calendar event length; not shown on the page
       level: "All levels",
-      price: 0,                             // 0 = free: no payment step, booking is confirmed directly
+      price: 199,                           // per person; 0 = free (no payment step). Keep lib/booking.js in step
       mrp: 500,                             // usual price, shown struck through
       capacity: 100,                        // internal only, never shown; the page just says "Limited slots"
       // weekday (0=Sun … 6=Sat) → start times (24h)
@@ -823,7 +864,7 @@ function slotsFor(w, date) {
   return times.map(t => {
     const [h, m] = t.split(":").map(Number);
     const start = new Date(d); start.setHours(h, m, 0, 0);
-    const past = start - now < 2 * 3600 * 1000;      // close bookings 2h before start
+    const past = now >= start;                       // bookings stay open until the session starts (Sunday 8:00 AM)
     return { time: t, left: past ? 0 : seatsLeft(w, date, t), capacity: w.capacity, closed: past };
   });
 }
@@ -1459,7 +1500,7 @@ function startMotion() {
   const target = CONFIG.workshops[0].price, from = CONFIG.workshops[0].mrp || 500;
   if (z) {
     z.textContent = money(target);
-    z.closest(".offer").setAttribute("aria-label", `Was ${money(from)}, now ${money(target)}. This time it's on us.`);
+    z.closest(".offer").setAttribute("aria-label", `Was ${money(from)}, now ${money(target)}${target ? " per person" : ". This time it's on us"}.`);
   }
   if (z && !reduceMotion) {
     const t0 = performance.now() + 650, dur = 1100;
@@ -1496,12 +1537,16 @@ function startMotion() {
 async function findClips(folder, max) {
   const found = [];
   for (let i = 1; i <= max; i++) {
-    const src = `${folder}/${i}.mp4`;
-    try {
-      const r = await fetch(src, { method: "HEAD", cache: "no-store" });
-      if (!r.ok) break;
-      found.push(src);
-    } catch (_) { break; }
+    let hit = null;
+    for (const ext of ["mp4", "jpg"]) {                                // a slot can be a clip or a photo
+      const src = `${folder}/${i}.${ext}`;
+      try {
+        const r = await fetch(src, { method: "HEAD", cache: "no-store" });
+        if (r.ok) { hit = src; break; }
+      } catch (_) {}
+    }
+    if (!hit) break;
+    found.push(hit);
   }
   return found;
 }
@@ -1510,9 +1555,10 @@ function reelHtml(row) {
   const base = row.clips;
   let items = [...base];
   while (items.length < 8) items = items.concat(base);                // enough tiles to fill wide screens
-  const tile = src => src
-    ? `<figure class="clip"><video src="${esc(src)}" muted loop playsinline preload="none"></video></figure>`
-    : `<figure class="clip empty"><i></i></figure>`;
+  const tile = src => !src ? `<figure class="clip empty"><i></i></figure>`
+    : /\.jpe?g$/i.test(src)
+      ? `<figure class="clip"><img src="${esc(src)}" alt="" loading="lazy" decoding="async"></figure>`
+      : `<figure class="clip"><video src="${esc(src)}" muted loop playsinline preload="none"></video></figure>`;
   const set = items.map(tile).join("");
   const dir = row.direction === "right" ? "right" : "left";
   return `<div class="reel reel-${dir}" role="group" aria-label="${esc(row.name)} highlights">
@@ -1531,11 +1577,15 @@ async function renderPast() {
   el.innerHTML = `
   <div class="wrap past-head">
     <p class="past-label">Previous series</p>
-    <h2 id="pastTitle">Season 1 so far</h2>
+    <h2 id="pastTitle">Series 1 to 4 so far</h2>
   </div>
   <div class="reels">${rows.map(reelHtml).join("")}</div>`;
 
   el.querySelectorAll("video").forEach(v => v.addEventListener("loadeddata", () => v.parentElement.classList.add("ready")));
+  el.querySelectorAll(".clip img").forEach(im => {
+    const done = () => im.parentElement.classList.add("ready");
+    im.complete ? done() : im.addEventListener("load", done);
+  });
   const play = (reel, on) => reel.querySelectorAll("video").forEach(v => {
     if (on) { if (v.preload === "none") { v.preload = "auto"; v.load(); } v.play().catch(() => {}); }
     else v.pause();
@@ -1551,6 +1601,23 @@ async function renderPast() {
 
 /* ---------- Init ---------- */
 $("#yr").textContent = new Date().getFullYear();
+
+/* ---------- Find us (venue map) ---------- */
+document.getElementById("venueMap").src = CONFIG.venue.embedUrl;
+document.getElementById("venueName").textContent = CONFIG.venue.name;
+document.getElementById("venueAddress").textContent = CONFIG.venue.address;
+document.getElementById("venueMapsBtn").href = CONFIG.venue.mapsUrl;
+
+/* ---------- Hero: next workshop date (the first session still open for booking) ---------- */
+(() => {
+  const w = CONFIG.workshops[0];
+  const next = availableDates(w).find(d => slotsFor(w, d.iso).some(s => !s.closed));
+  if (!next) return;
+  const t = slotsFor(w, next.iso).find(s => !s.closed).time;
+  const day = parseISO(next.iso).toLocaleDateString(CONFIG.locale, { weekday: "long", day: "numeric", month: "long" });
+  $("#heroMeta").innerHTML = `Next workshop <i aria-hidden="true">·</i> <b>${esc(day)}</b> <i aria-hidden="true">·</i> ${fmtTime(t)} <i aria-hidden="true">·</i> Limited slots`;
+})();
+
 // Deep link support: index.html?workshop=fundamentals jumps straight to slot selection
 const qp = new URLSearchParams(location.search).get("workshop");
 if (qp && CONFIG.workshops.some(w => w.id === qp)) { state.workshopId = qp; state.step = 1; }
