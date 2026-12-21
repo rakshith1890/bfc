@@ -783,6 +783,7 @@ const CONFIG = {
     embedUrl: "https://maps.google.com/maps?q=" + encodeURIComponent("Brutal Fight Club, Sri Sai Shivani Complex, Kamala Nagar, Hyderabad") + "&z=16&output=embed",
   },
   bookingWindowDays: 21,                    // how far ahead people can book
+  bookingCloseAfterStartMins: 120,          // bookings stay open this long after the start (8:00 AM + 2h = 10:00 AM)
   payments: {
     // "razorpay": real Razorpay Checkout via the /api functions (deploy on Vercel)
     // "demo":     simulated payment, for previews with no backend (add ?demo=1 to the URL to force it)
@@ -864,7 +865,7 @@ function slotsFor(w, date) {
   return times.map(t => {
     const [h, m] = t.split(":").map(Number);
     const start = new Date(d); start.setHours(h, m, 0, 0);
-    const past = now >= start;                       // bookings stay open until the session starts (Sunday 8:00 AM)
+    const past = now - start >= CONFIG.bookingCloseAfterStartMins * 60000;   // open until 10:00 AM on the day (start + 2h)
     return { time: t, left: past ? 0 : seatsLeft(w, date, t), capacity: w.capacity, closed: past };
   });
 }
